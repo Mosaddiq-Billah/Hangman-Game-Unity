@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -22,13 +23,66 @@ public class GameManager : MonoBehaviour
 
     //coin Manager
     [SerializeField] TextMeshProUGUI coinsText;
-    private int coinsValue;
+    [SerializeField] int coinsValue;
+
+    //Hint Manager
+    [SerializeField] Button hintButton;
+    [SerializeField] int hintCost = 200;
+
 
     // Start is called before the first frame update
     void Start()
     {
         InitializeButtons();
         InitializeGame();
+
+        hintButton.onClick.AddListener(UseHint);
+    }
+
+    public void UseHint()
+    {
+        if (coinsValue < hintCost)
+        {
+            Debug.Log("Less coins");
+            return;
+        }
+
+        coinsValue -= hintCost;
+
+        int hiddenIndex = Random.Range(0, word.Length);
+        string hintword = word[hiddenIndex].ToString();
+
+        var letters = wordContainer.GetComponentsInChildren<TextMeshProUGUI>();
+
+        while (wordContainer.GetComponentsInChildren<TextMeshProUGUI>()[hiddenIndex].text != "#")
+        {
+            hiddenIndex = Random.Range(0, word.Length);
+            hintword = word[hiddenIndex].ToString();
+
+            //add a case if there is no hidden index then it must break the loop and get out of this function by using if and then return
+            //Might not be required because it is working till now, but lets see if it happens, this above comment will help to remember
+        }
+
+        for (int i = 0; i < word.Length; i++)
+        {
+            if (word[i].ToString() == hintword && letters[i].text == "#") // only fill hidden ones
+            {
+                letters[i].text = hintword;
+                correctGuesses++;
+
+                foreach (Button child in keyboardContainer.GetComponentsInChildren<Button>())
+                {
+                    if (child.GetComponentInChildren<TextMeshProUGUI>().text == hintword)
+                    {
+                        child.interactable = false;
+                        child.GetComponent<Image>().color = Color.green;
+                    }
+                }
+            }
+        }
+
+        coinsText.text = coinsValue.ToString();
+        CheckOutcome();
     }
 
     private void InitializeButtons()
@@ -49,6 +103,7 @@ public class GameManager : MonoBehaviour
         healthremaining = 3;
         UpdateHealthUI();
 
+        coinsValue = 1000;
 
         foreach (Button child in keyboardContainer.GetComponentsInChildren<Button>())
         {
@@ -168,6 +223,8 @@ public class GameManager : MonoBehaviour
         }
         CheckOutcome();
     }
+
+
 
     private void UpdateHealthUI()
     {
