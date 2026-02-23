@@ -20,6 +20,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] Image[] healthIcons;
     private int healthremaining;
 
+    //coin Manager
+    [SerializeField] TextMeshProUGUI coinsText;
+    private int coinsValue;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -81,6 +85,8 @@ public class GameManager : MonoBehaviour
         ResetStages();
 
         StartNewWord();
+
+        coinsText.text = coinsValue.ToString();
     }
 
     private void ResetKeyboard()
@@ -182,6 +188,8 @@ public class GameManager : MonoBehaviour
                 wordContainer.GetComponentsInChildren<TextMeshProUGUI>()[i].color = Color.green;
               //  letters[i].color = Color.green;
             }
+
+            coinsValue += 500;
 
           //  Invoke("InitializeGame", 1f); //wait 3 sec
             Invoke("StartNewRound", 1f); //wait 3 sec
