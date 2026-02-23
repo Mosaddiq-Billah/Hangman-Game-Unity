@@ -15,6 +15,11 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] string word;
     private int incorrectGuesses, correctGuesses;
+
+    //Health Manager
+    [SerializeField] Image[] healthIcons;
+    private int healthremaining;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -36,7 +41,12 @@ public class GameManager : MonoBehaviour
         //reset data back to original state
         incorrectGuesses = 0;
         correctGuesses = 0;
-        foreach(Button child in keyboardContainer.GetComponentsInChildren<Button>())
+       
+        healthremaining = 3;
+        UpdateHealthUI();
+
+
+        foreach (Button child in keyboardContainer.GetComponentsInChildren<Button>())
         {
             child.interactable = true;
             child.GetComponent<Image>().color = Color.white;
@@ -60,8 +70,51 @@ public class GameManager : MonoBehaviour
             var temp = Instantiate(letterContainer, wordContainer.transform);
         }
     }
+    /// //////////////////////////////////////////////////////////////////////////////
+    private void StartNewRound()
+    {
+        incorrectGuesses = 0;
+        correctGuesses = 0;
 
-    private void CreateButton( int i)
+        ResetKeyboard();
+        ClearWord();
+        ResetStages();
+
+        StartNewWord();
+    }
+
+    private void ResetKeyboard()
+    {
+        foreach (Button child in keyboardContainer.GetComponentsInChildren<Button>())
+        {
+            child.interactable = true;
+            child.GetComponent<Image>().color = Color.white;
+        }
+    }
+
+    private void ClearWord()
+    {
+        foreach (Transform child in wordContainer.transform)
+            Destroy(child.gameObject);
+    }
+
+    private void ResetStages()
+    {
+        foreach (GameObject stage in HangmanStages)
+            stage.SetActive(false);
+    }
+
+    private void StartNewWord()
+    {
+        word = generateWord().ToUpper();
+
+        foreach (char letter in word)
+            Instantiate(letterContainer, wordContainer.transform);
+    }
+
+    /// //////////////////////////////////////////////////////////////////////////////
+
+    private void CreateButton(int i)
     {
         GameObject temp = Instantiate(letterButton, keyboardContainer.transform);
         temp.GetComponentInChildren<TextMeshProUGUI>().text = ((char)i).ToString(); //Returning the integer value into ASCII
@@ -97,10 +150,25 @@ public class GameManager : MonoBehaviour
         if (letterInWord == false)
         {
             incorrectGuesses++;
+
+            healthremaining--;
+            UpdateHealthUI();
+
             HangmanStages[incorrectGuesses - 1].SetActive(true);
             clickedButton.GetComponent<Image>().color = Color.red;
+
+          //  healthremaining--;
+
         }
         CheckOutcome();
+    }
+
+    private void UpdateHealthUI()
+    {
+        for (int i = 0; i < healthIcons.Length; i++)
+        {
+            healthIcons[i].enabled = i < healthremaining;
+        }
     }
 
     private void CheckOutcome()
@@ -115,10 +183,11 @@ public class GameManager : MonoBehaviour
               //  letters[i].color = Color.green;
             }
 
-            Invoke("InitializeGame", 1f); //wait 3 sec
+          //  Invoke("InitializeGame", 1f); //wait 3 sec
+            Invoke("StartNewRound", 1f); //wait 3 sec
         }
 
-        if (incorrectGuesses == HangmanStages.Length) //lose
+        if (incorrectGuesses == HangmanStages.Length || healthremaining == 0) //lose
         {
             for (int i = 0; i < word.Length; i++)
             {
