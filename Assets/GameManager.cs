@@ -96,6 +96,8 @@ public class GameManager : MonoBehaviour
 
     private void InitializeGame()
     {
+        coinsText.text = coinsValue.ToString();
+
         //reset data back to original state
         incorrectGuesses = 0;
         correctGuesses = 0;

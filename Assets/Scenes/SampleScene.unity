@@ -1381,6 +1381,7 @@ MonoBehaviour:
   keyboardContainer: {fileID: 1360437528}
   letterContainer: {fileID: 7446712033858428197, guid: 436960a1111219240bcf14b5f562fa01, type: 3}
   HangmanStages:
+  - {fileID: 1209899281}
   - {fileID: 1929102734}
   - {fileID: 1159256274}
   - {fileID: 2009214683}
@@ -1799,7 +1800,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.19607843}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1881,10 +1882,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 851635006}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -0.0031738281, y: -3.1160889}
-  m_SizeDelta: {x: -0.0065, y: -8.232201}
+  m_AnchorMin: {x: 0.0000000140155425, y: -0.00000037097055}
+  m_AnchorMax: {x: 0.999994, y: 0.38018018}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -0.000007568393, y: 0.000022888184}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1360437530
 MonoBehaviour:
@@ -1906,7 +1907,7 @@ MonoBehaviour:
   m_ChildAlignment: 1
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 97.6, y: 89.7}
+  m_CellSize: {x: 90, y: 80}
   m_Spacing: {x: 55.9, y: 12}
   m_Constraint: 0
   m_ConstraintCount: 2
