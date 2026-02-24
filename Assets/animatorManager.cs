@@ -5,71 +5,30 @@ using UnityEngine.UI;
 
 public class animatorManager : MonoBehaviour
 {
-    public Image Bottom;
-    public Image Pole;
-  //  public Image Top;
+    Animator anim;
 
-    public Animator animController;
-
-    [Tooltip("Animator state names in order")]
-    public string[] animationStates;
-
-    private int currentIndex = 0;
-    private bool isPlaying = false;
-
-
-    // Start is called before the first frame update
     void Start()
     {
-        Bottom.fillAmount = 0;
-        Pole.fillAmount = 0;
-        //   Top.fillAmount = 0; 
-
-       /* if (animationStates.Length > 0)
-        {
-            PlayAnimation(0);
-        }*/
-
+        anim = GetComponent<Animator>();
+        StartCoroutine(DrawSequence());
     }
 
-    // Update is called once per frame
-    void Update()
+    //USE EACH OBJECT FOR DIFFERENT FRAMEE.. DONT OVERLAP IT
+
+    //CREATE A NEW SCENE AND CHECK ANY YOUTUBE VIDEO IF THERE IS ANYTHING ABOUT LINE ANIMATION FOR CONVENIENCE
+
+    System.Collections.IEnumerator DrawSequence()
     {
-       // if (!isPlaying) return;
-
-        AnimatorStateInfo stateInfo = animController.GetCurrentAnimatorStateInfo(0);
-
-        // Check if animation finished
-        /*if (stateInfo.normalizedTime >= 1f && !animController.IsInTransition(0))
-        {
-            currentIndex++;
-
-            if (currentIndex < animationStates.Length)
-            {
-                PlayAnimation(currentIndex);
-            }
-            else
-            {
-                isPlaying = false;
-                Debug.Log("Animation sequence finished");
-            }
-        }*/
-
-        if (stateInfo.normalizedTime >= 1f)
-        {
-            animController.SetBool("bottom", true);
-        }
-
-    }
+        anim.SetBool("1", true);
+        yield return new WaitForSeconds(1f);
 
 
-    void PlayAnimation(int index)
-    {
-        animController.Play(animationStates[index], 0, 0f);
-        isPlaying = true;
+        AnimatorStateInfo stateInfo = anim.GetCurrentAnimatorStateInfo(0);
 
-        animController.SetBool("bottom", true);
+        /*  anim.SetBool("DrawLine2", true);
+          yield return new WaitForSeconds(1f);
 
+          anim.SetBool("DrawLine3", true);*/
     }
 
 }
