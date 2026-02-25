@@ -30,6 +30,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] int hintCost = 200;
 
 
+
+    [SerializeField] Button[] btns;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -87,9 +90,20 @@ public class GameManager : MonoBehaviour
 
     private void InitializeButtons()
     {
-        for (int i = 65; i <= 90; i++)
+        /*for (int i = 65; i <= 90; i++)
         {
             CreateButton(i);
+        }*/
+
+
+        for (int i = 0; i < btns.Length; i++)
+        {
+            Button temp = btns[i];
+            char letter = (char)(65 + i); // 'A' = 65
+
+            temp.GetComponentInChildren<TextMeshProUGUI>().text = letter.ToString();
+            temp.onClick.RemoveAllListeners(); // clean old listeners
+            temp.onClick.AddListener(() => CheckLetter(letter.ToString(), temp));
         }
 
     }
@@ -179,13 +193,43 @@ public class GameManager : MonoBehaviour
 
     private void CreateButton(int i)
     {
-        GameObject temp = Instantiate(letterButton, keyboardContainer.transform);
-        temp.GetComponentInChildren<TextMeshProUGUI>().text = ((char)i).ToString(); //Returning the integer value into ASCII
+        // GameObject temp = Instantiate(letterButton, keyboardContainer.transform);
 
-        Button btn = temp.GetComponent<Button>();
-       // btn.GetComponent<Image>().color = Color.white;
 
-        temp.GetComponent<Button>().onClick.AddListener(delegate { CheckLetter(((char)i).ToString(), btn); });
+        //  Button temp =  keyboardContainer.GetComponentsInChildren<Button>()[i];
+
+        
+
+        //    temp.GetComponentInChildren<TextMeshProUGUI>().text = ((char)i).ToString(); //Returning the integer value into ASCII
+
+
+
+        //    Button btn = temp.GetComponent<Button>();
+        // btn.GetComponent<Image>().color = Color.white;
+
+        //temp.GetComponent<Button>().onClick.AddListener(delegate { CheckLetter(((char)i).ToString(), btn); });
+
+
+        // btns[0].onClick.AddListener(delegate { CheckLetter("Y", btns[0]); });
+        // btns[1].onClick.AddListener(delegate { CheckLetter("Z", btns[1]); });
+
+        // foreach (Button button in btns)
+        // {
+
+       //FOR LOOP IS NOT A GOOD OPTION HERE
+        
+        for (int j = 0;  j < btns.Length; j++)
+        {
+            Button temp = btns[j];
+
+            temp.GetComponentInChildren<TextMeshProUGUI>().text = ((char)i).ToString(); //Returning the integer value into ASCII
+
+            temp.GetComponent<Button>().onClick.AddListener(delegate { CheckLetter(((char)i).ToString(), btns[0]); });
+        }
+
+        
+       // }
+
     }
 
 
@@ -196,7 +240,7 @@ public class GameManager : MonoBehaviour
         return line.Substring(0, line.Length - 1);
     }
 
-    private void CheckLetter(string inputLetter, Button clickedButton)
+    public void CheckLetter(string inputLetter, Button clickedButton)
     {
         bool letterInWord = false;
 
@@ -225,6 +269,60 @@ public class GameManager : MonoBehaviour
         }
         CheckOutcome();
     }
+
+
+    //Extra for manual button
+    public void CheckLetter1(string inputLetter)
+    {
+        bool letterInWord = false;
+
+        for (int i = 0; i < word.Length; i++)
+        {
+            if (inputLetter == word[i].ToString())
+            {
+                letterInWord = true;
+                correctGuesses++;
+                wordContainer.GetComponentsInChildren<TextMeshProUGUI>()[i].text = inputLetter; //checks which letter has been got correct //Representing the letter which has been correctly guessed
+              //  clickedButton.GetComponent<Image>().color = Color.green;
+            }
+        }
+        if (letterInWord == false)
+        {
+            incorrectGuesses++;
+
+            healthremaining--;
+            UpdateHealthUI();
+
+            HangmanStages[incorrectGuesses - 1].SetActive(true);
+          //  clickedButton.GetComponent<Image>().color = Color.red;
+
+            //  healthremaining--;
+
+        }
+        CheckOutcome();
+    }
+
+    void ButtonColor(string inputLetter)
+    {
+        for (int i = 0; i < word.Length; i++)
+        {
+            if (inputLetter == word[i].ToString())
+            {
+
+            }
+
+            else
+            {
+
+            }
+        }
+    }
+
+    public void TurnGreen(Button btn)
+    {
+        btn.GetComponent<Image>().color = Color.green;
+    }
+
 
 
 
