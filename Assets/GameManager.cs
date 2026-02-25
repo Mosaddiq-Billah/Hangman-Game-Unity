@@ -7,6 +7,8 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager instance;
+
     [SerializeField] GameObject wordContainer;
     [SerializeField] GameObject keyboardContainer;
     [SerializeField] GameObject letterContainer;
@@ -34,6 +36,12 @@ public class GameManager : MonoBehaviour
 
 
     [SerializeField] Button[] btns;
+
+    private void Awake()
+    {
+        instance = this;
+    }
+
 
     // Start is called before the first frame update
     void Start()
@@ -110,7 +118,7 @@ public class GameManager : MonoBehaviour
 
     }
 
-    private void InitializeGame()
+    public void InitializeGame()
     {
         coinsText.text = coinsValue.ToString();
 
@@ -118,7 +126,12 @@ public class GameManager : MonoBehaviour
         incorrectGuesses = 0;
         correctGuesses = 0;
        
-        healthremaining = 3;
+        if (healthremaining == 0)
+        {
+            healthremaining = 3;
+        }
+
+
         UpdateHealthUI();
 
         coinsValue = 1000;
@@ -260,70 +273,27 @@ public class GameManager : MonoBehaviour
         {
             incorrectGuesses++;
 
-            healthremaining--;
-            UpdateHealthUI();
+          //  healthremaining--;
+          //  UpdateHealthUI();
 
             HangmanStages[incorrectGuesses - 1].SetActive(true);
+
+            CharacterAnimManager.Instance.StartAnimation(incorrectGuesses-1);
+
             clickedButton.GetComponent<Image>().color = Color.red;
 
-          //  healthremaining--;
+         
 
         }
         CheckOutcome();
+
+       // CharacterAnimManager.Instance.StartAnimation();
+
     }
 
 
-    //Extra for manual button
-    public void CheckLetter1(string inputLetter)
-    {
-        bool letterInWord = false;
 
-        for (int i = 0; i < word.Length; i++)
-        {
-            if (inputLetter == word[i].ToString())
-            {
-                letterInWord = true;
-                correctGuesses++;
-                wordContainer.GetComponentsInChildren<TextMeshProUGUI>()[i].text = inputLetter; //checks which letter has been got correct //Representing the letter which has been correctly guessed
-              //  clickedButton.GetComponent<Image>().color = Color.green;
-            }
-        }
-        if (letterInWord == false)
-        {
-            incorrectGuesses++;
-
-            healthremaining--;
-            UpdateHealthUI();
-
-            HangmanStages[incorrectGuesses - 1].SetActive(true);
-          //  clickedButton.GetComponent<Image>().color = Color.red;
-
-            //  healthremaining--;
-
-        }
-        CheckOutcome();
-    }
-
-    void ButtonColor(string inputLetter)
-    {
-        for (int i = 0; i < word.Length; i++)
-        {
-            if (inputLetter == word[i].ToString())
-            {
-
-            }
-
-            else
-            {
-
-            }
-        }
-    }
-
-    public void TurnGreen(Button btn)
-    {
-        btn.GetComponent<Image>().color = Color.green;
-    }
+ 
 
 
 
@@ -357,15 +327,19 @@ public class GameManager : MonoBehaviour
             Invoke("StartNewRound", 1f); //wait 3 sec
         }
 
-        if (incorrectGuesses == HangmanStages.Length || healthremaining == 0) //lose
+      //  if (incorrectGuesses == HangmanStages.Length || healthremaining == 0) //lose
+        if (incorrectGuesses == HangmanStages.Length) //lose
         {
+            healthremaining--;
+            UpdateHealthUI();
+
             for (int i = 0; i < word.Length; i++)
             {
                 wordContainer.GetComponentsInChildren<TextMeshProUGUI>()[i].color = Color.red;
                 wordContainer.GetComponentsInChildren<TextMeshProUGUI>()[i].text = word[i].ToString();
                 //  letters[i].color = Color.green;
             }
-            Invoke("InitializeGame", 1f); //wait 3 sec
+          //  Invoke("InitializeGame", 1f); //wait 3 sec
         }
     }
 
