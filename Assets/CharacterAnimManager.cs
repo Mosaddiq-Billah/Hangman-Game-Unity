@@ -140,7 +140,9 @@ public class CharacterAnimManager : MonoBehaviour
             float fallLength = animator.GetCurrentAnimatorStateInfo(0).length;
             yield return new WaitForSeconds(fallLength);
 
-            GameManager.instance.InitializeGame();
+            // GameManager.instance.InitializeGame();
+
+            GameManager.instance.RoundRestart();
         }
 
         animator.enabled = false;

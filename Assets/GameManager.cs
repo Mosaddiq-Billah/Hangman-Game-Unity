@@ -4,6 +4,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class GameManager : MonoBehaviour
 {
@@ -22,20 +23,32 @@ public class GameManager : MonoBehaviour
     //Health Manager
     [SerializeField] Image[] healthIcons;
     [SerializeField] TextMeshProUGUI healthNumberTxt;
+    [SerializeField] GameObject Healthbar;
 
     private int healthremaining;
 
     //coin Manager
     [SerializeField] TextMeshProUGUI coinsText;
     [SerializeField] int coinsValue;
+    [SerializeField] GameObject coinBar;
 
     //Hint Manager
     [SerializeField] Button hintButton;
     [SerializeField] int hintCost = 200;
 
 
-
+    //Keyboard Buttons
     [SerializeField] Button[] btns;
+
+    //Menu Button
+    [SerializeField] Button menuButton;
+
+    //Screens
+    [SerializeField] GameObject ParentScreen;
+    [SerializeField] GameObject BeginScreen;
+    [SerializeField] GameObject SuccessScreen;
+    [SerializeField] GameObject LoseScreen;
+
 
     private void Awake()
     {
@@ -46,8 +59,19 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        InitializeButtons();
-        InitializeGame();
+        // InitializeButtons();
+
+        for (int i = 0; i < btns.Length; i++)
+        {
+            btns[i].gameObject.SetActive(false);
+        }
+
+        hintButton.gameObject.SetActive(false);
+        menuButton.gameObject.SetActive(false);
+        coinBar.gameObject.SetActive(false);
+        Healthbar.gameObject.SetActive(false);
+
+            InitializeGame();
 
         hintButton.onClick.AddListener(UseHint);
     }
@@ -98,16 +122,63 @@ public class GameManager : MonoBehaviour
         CheckOutcome();
     }
 
-    private void InitializeButtons()
+
+    //The Screen Parent is blocking the buttons to be pressed.
+    public void ShowBeginScreen()
+    {
+        ParentScreen.SetActive(true);
+
+        ParentScreen.transform.GetChild(0).gameObject.SetActive(true);
+
+       // BeginScreen.SetActive(true);
+
+
+        //CanvasGroup cg = BeginScreen.GetComponent<CanvasGroup>();
+       // RectTransform rect = BeginScreen.GetComponent<RectTransform>();
+        CanvasGroup cg = ParentScreen.transform.GetChild(0).gameObject.GetComponent<CanvasGroup>();
+        RectTransform rect = ParentScreen.transform.GetChild(0).gameObject.GetComponent<RectTransform>();
+
+        // kill old tweens (important if reused)
+        rect.DOKill();
+        cg.DOKill();
+
+        rect.localScale = Vector3.one * 0.6f;
+        cg.alpha = 0;
+
+        cg.DOFade(1, 0.25f);
+        rect.DOScale(1f, 0.4f).SetEase(Ease.OutBack);
+
+        Invoke(nameof(Hide), 2f);
+    }
+
+    public void Hide()
+    {
+        ParentScreen.transform.GetChild(0).gameObject.GetComponent<CanvasGroup>().DOFade(0, 0.2f)
+          .OnComplete(() => ParentScreen.SetActive(false));
+
+        BeginScreen.SetActive(false);
+        InitializeButtons();
+    }
+
+    public void InitializeButtons()
     {
         /*for (int i = 65; i <= 90; i++)
         {
             CreateButton(i);
         }*/
 
+        
+
+
+        hintButton.gameObject.SetActive(true);
+        menuButton.gameObject.SetActive(true);
+        coinBar.gameObject.SetActive(true);
+        Healthbar.gameObject.SetActive(true);
 
         for (int i = 0; i < btns.Length; i++)
         {
+            btns[i].gameObject.SetActive(true);
+
             Button temp = btns[i];
             char letter = (char)(65 + i); // 'A' = 65
 
@@ -175,6 +246,30 @@ public class GameManager : MonoBehaviour
         coinsText.text = coinsValue.ToString();
     }
 
+    public void RoundRestart()
+    {
+        incorrectGuesses = 0;
+        correctGuesses = 0;
+
+        ResetKeyboard();
+        ClearWord();
+        ResetStages();
+
+        coinsText.text = coinsValue.ToString();
+
+        StartSameWord();
+
+
+        if (healthremaining == 0)
+        {
+            healthremaining = 3;
+        }
+
+        UpdateHealthUI();
+
+    }
+
+
     private void ResetKeyboard()
     {
         foreach (Button child in keyboardContainer.GetComponentsInChildren<Button>())
@@ -200,6 +295,12 @@ public class GameManager : MonoBehaviour
     {
         word = generateWord().ToUpper();
 
+        foreach (char letter in word)
+            Instantiate(letterContainer, wordContainer.transform);
+    }
+
+    private void StartSameWord()
+    {
         foreach (char letter in word)
             Instantiate(letterContainer, wordContainer.transform);
     }
@@ -291,6 +392,7 @@ public class GameManager : MonoBehaviour
 
     }
 
+    
 
 
  
@@ -323,7 +425,8 @@ public class GameManager : MonoBehaviour
 
             coinsValue += 500;
 
-          //  Invoke("InitializeGame", 1f); //wait 3 sec
+            //  Invoke("InitializeGame", 1f); //wait 3 sec
+            Debug.Log("Win");
             Invoke("StartNewRound", 1f); //wait 3 sec
         }
 
@@ -339,6 +442,9 @@ public class GameManager : MonoBehaviour
                 wordContainer.GetComponentsInChildren<TextMeshProUGUI>()[i].text = word[i].ToString();
                 //  letters[i].color = Color.green;
             }
+
+            Debug.Log("Lose");
+
           //  Invoke("InitializeGame", 1f); //wait 3 sec
         }
     }

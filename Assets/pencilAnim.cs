@@ -36,6 +36,9 @@ public class pencilAnim : MonoBehaviour
 
         yield return new WaitForSeconds(2f);
         this.gameObject.SetActive(false);
+        //GameManager.instance.InitializeButtons();
+        GameManager.instance.ShowBeginScreen();
+        
 
     }
 }
