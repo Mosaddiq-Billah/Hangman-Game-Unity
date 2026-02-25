@@ -141,8 +141,11 @@ public class CharacterAnimManager : MonoBehaviour
             yield return new WaitForSeconds(fallLength);
 
             // GameManager.instance.InitializeGame();
+            GameManager.instance.ParentScreen.SetActive(true);
+            GameManager.instance.LoseScreen.SetActive(true);
 
-            GameManager.instance.RoundRestart();
+           // GameManager.instance.RoundRestart();
+            GameManager.instance.Restart();
         }
 
         animator.enabled = false;

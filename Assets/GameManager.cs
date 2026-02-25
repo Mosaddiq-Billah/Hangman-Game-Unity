@@ -44,10 +44,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] Button menuButton;
 
     //Screens
-    [SerializeField] GameObject ParentScreen;
-    [SerializeField] GameObject BeginScreen;
-    [SerializeField] GameObject SuccessScreen;
-    [SerializeField] GameObject LoseScreen;
+    [SerializeField] public GameObject ParentScreen;
+    [SerializeField] public GameObject BeginScreen;
+    [SerializeField] public GameObject SuccessScreen;
+    [SerializeField] public GameObject LoseScreen;
 
 
     private void Awake()
@@ -234,6 +234,8 @@ public class GameManager : MonoBehaviour
     /// //////////////////////////////////////////////////////////////////////////////
     private void StartNewRound()
     {
+        ParentScreen.SetActive(false);
+
         incorrectGuesses = 0;
         correctGuesses = 0;
 
@@ -246,8 +248,15 @@ public class GameManager : MonoBehaviour
         coinsText.text = coinsValue.ToString();
     }
 
+    public void Restart()
+    {
+        Invoke("RoundRestart", 2f);
+    }
+
     public void RoundRestart()
     {
+        ParentScreen.SetActive(false);
+
         incorrectGuesses = 0;
         correctGuesses = 0;
 
@@ -427,7 +436,11 @@ public class GameManager : MonoBehaviour
 
             //  Invoke("InitializeGame", 1f); //wait 3 sec
             Debug.Log("Win");
-            Invoke("StartNewRound", 1f); //wait 3 sec
+
+            ParentScreen.SetActive(true);
+            SuccessScreen.SetActive(true);
+
+            Invoke("StartNewRound", 2f); //wait 6 sec
         }
 
       //  if (incorrectGuesses == HangmanStages.Length || healthremaining == 0) //lose

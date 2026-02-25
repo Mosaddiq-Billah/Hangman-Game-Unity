@@ -33,5 +33,6 @@ public class RoundResultUI : MonoBehaviour
     {
         cg.DOFade(0, 0.2f)
           .OnComplete(() => gameObject.SetActive(false));
+
     }
 }
