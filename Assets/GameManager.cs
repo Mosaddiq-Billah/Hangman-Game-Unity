@@ -19,6 +19,8 @@ public class GameManager : MonoBehaviour
 
     //Health Manager
     [SerializeField] Image[] healthIcons;
+    [SerializeField] TextMeshProUGUI healthNumberTxt;
+
     private int healthremaining;
 
     //coin Manager
@@ -57,7 +59,7 @@ public class GameManager : MonoBehaviour
 
         var letters = wordContainer.GetComponentsInChildren<TextMeshProUGUI>();
 
-        while (wordContainer.GetComponentsInChildren<TextMeshProUGUI>()[hiddenIndex].text != "#")
+        while (wordContainer.GetComponentsInChildren<TextMeshProUGUI>()[hiddenIndex].text != "")
         {
             hiddenIndex = Random.Range(0, word.Length);
             hintword = word[hiddenIndex].ToString();
@@ -68,7 +70,7 @@ public class GameManager : MonoBehaviour
 
         for (int i = 0; i < word.Length; i++)
         {
-            if (word[i].ToString() == hintword && letters[i].text == "#") // only fill hidden ones
+            if (word[i].ToString() == hintword && letters[i].text == "") // only fill hidden ones
             {
                 letters[i].text = hintword;
                 correctGuesses++;
@@ -328,10 +330,13 @@ public class GameManager : MonoBehaviour
 
     private void UpdateHealthUI()
     {
-        for (int i = 0; i < healthIcons.Length; i++)
+        /*for (int i = 0; i < healthIcons.Length; i++)
         {
             healthIcons[i].enabled = i < healthremaining;
-        }
+        }*/
+
+        healthNumberTxt.text = "x" + healthremaining.ToString();
+
     }
 
     private void CheckOutcome()
