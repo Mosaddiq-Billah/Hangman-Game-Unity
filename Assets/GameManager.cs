@@ -5,6 +5,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -24,8 +25,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] Image[] healthIcons;
     [SerializeField] TextMeshProUGUI healthNumberTxt;
     [SerializeField] GameObject Healthbar;
+    [SerializeField] int HealthCost = 100;
 
-    private int healthremaining;
+    private int healthremaining = 1;
 
     //coin Manager
     [SerializeField] TextMeshProUGUI coinsText;
@@ -37,6 +39,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] int hintCost = 100;
     [SerializeField] int remaininghints;
     [SerializeField] TextMeshProUGUI hintNumberTxt;
+    [SerializeField] GameObject Hintbar;
 
     //Keyboard Buttons
     [SerializeField] Button[] btns;
@@ -75,6 +78,7 @@ public class GameManager : MonoBehaviour
         menuButton.gameObject.SetActive(false);
         coinBar.gameObject.SetActive(false);
         Healthbar.gameObject.SetActive(false);
+        Hintbar.gameObject.SetActive(false);
 
 
             InitializeGame();
@@ -185,6 +189,7 @@ public class GameManager : MonoBehaviour
         menuButton.gameObject.SetActive(true);
         coinBar.gameObject.SetActive(true);
         Healthbar.gameObject.SetActive(true);
+        Hintbar.gameObject.SetActive(true);
 
         for (int i = 0; i < btns.Length; i++)
         {
@@ -208,10 +213,10 @@ public class GameManager : MonoBehaviour
         incorrectGuesses = 0;
         correctGuesses = 0;
        
-        if (healthremaining == 0)
+        /*if (healthremaining == 0)
         {
             healthremaining = 3;
-        }
+        }*/
 
 
         UpdateHealthUI();
@@ -266,6 +271,13 @@ public class GameManager : MonoBehaviour
 
     public void RoundRestart()
     {
+
+        if (healthremaining == 0)
+        {
+            showHealthPanel();
+            return;
+        }
+
         ParentScreen.SetActive(false);
 
         incorrectGuesses = 0;
@@ -280,10 +292,10 @@ public class GameManager : MonoBehaviour
         StartSameWord();
 
 
-        if (healthremaining == 0)
+        /*if (healthremaining == 0)
         {
             healthremaining = 3;
-        }
+        }*/
 
         UpdateHealthUI();
 
@@ -491,8 +503,33 @@ public class GameManager : MonoBehaviour
         coinsValue -= hintCost;
         remaininghints++;
         UpdateHintUI();
+
+        //Also update the Coins text;
+
         ParentPanel.SetActive(false);
         ParentPanel.transform.GetChild(1).gameObject.SetActive(false);
+    }
+    
+    public void LoadMenu()
+    {
+        SceneManager.LoadScene(0);
+    }
+
+    public void showHealthPanel()
+    {
+        ParentPanel.SetActive(true);
+        ParentPanel.transform.GetChild(2).gameObject.SetActive(true);
+    }
+
+    public void BuyHealth()
+    {
+        coinsValue -= HealthCost;
+        healthremaining += 3;
+        UpdateHealthUI();
+        ParentPanel.SetActive(false);
+        ParentPanel.transform.GetChild(2).gameObject.SetActive(false);
+
+        RoundRestart();
     }
 
 }
