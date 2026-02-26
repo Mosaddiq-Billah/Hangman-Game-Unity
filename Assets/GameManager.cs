@@ -34,8 +34,9 @@ public class GameManager : MonoBehaviour
 
     //Hint Manager
     [SerializeField] Button hintButton;
-    [SerializeField] int hintCost = 200;
-
+    [SerializeField] int hintCost = 100;
+    [SerializeField] int remaininghints;
+    [SerializeField] TextMeshProUGUI hintNumberTxt;
 
     //Keyboard Buttons
     [SerializeField] Button[] btns;
@@ -49,6 +50,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] public GameObject SuccessScreen;
     [SerializeField] public GameObject LoseScreen;
 
+    //Panels
+    [SerializeField] public GameObject ParentPanel;
 
     private void Awake()
     {
@@ -81,13 +84,18 @@ public class GameManager : MonoBehaviour
 
     public void UseHint()
     {
-        if (coinsValue < hintCost)
+        //if (coinsValue < hintCost)
+        if (remaininghints == 0)
         {
             Debug.Log("Less coins");
+            //return;
+            HintPanel();
             return;
         }
 
-        coinsValue -= hintCost;
+       // coinsValue -= hintCost;
+        remaininghints--;
+        UpdateHintUI();
 
         int hiddenIndex = Random.Range(0, word.Length);
         string hintword = word[hiddenIndex].ToString();
@@ -423,6 +431,11 @@ public class GameManager : MonoBehaviour
 
     }
 
+    private void UpdateHintUI()
+    {
+        hintNumberTxt.text = remaininghints.ToString();
+    }
+
     private void CheckOutcome()
     {
        // TextMeshProUGUI[] letters = wordContainer.GetComponentsInChildren<TextMeshProUGUI>();
@@ -463,6 +476,23 @@ public class GameManager : MonoBehaviour
 
           //  Invoke("InitializeGame", 1f); //wait 3 sec
         }
+    }
+
+
+    //Hint Functionality
+    public void HintPanel()
+    {
+        ParentPanel.SetActive(true);
+        ParentPanel.transform.GetChild(1).gameObject.SetActive(true);
+    }
+
+    public void BuyHints()
+    {
+        coinsValue -= hintCost;
+        remaininghints++;
+        UpdateHintUI();
+        ParentPanel.SetActive(false);
+        ParentPanel.transform.GetChild(1).gameObject.SetActive(false);
     }
 
 }
