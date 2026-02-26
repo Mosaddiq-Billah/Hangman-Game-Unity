@@ -66,10 +66,13 @@ public class GameManager : MonoBehaviour
             btns[i].gameObject.SetActive(false);
         }
 
+        wordContainer.SetActive(false);
+
         hintButton.gameObject.SetActive(false);
         menuButton.gameObject.SetActive(false);
         coinBar.gameObject.SetActive(false);
         Healthbar.gameObject.SetActive(false);
+
 
             InitializeGame();
 
@@ -167,9 +170,9 @@ public class GameManager : MonoBehaviour
             CreateButton(i);
         }*/
 
-        
 
 
+        wordContainer.SetActive(true);
         hintButton.gameObject.SetActive(true);
         menuButton.gameObject.SetActive(true);
         coinBar.gameObject.SetActive(true);
