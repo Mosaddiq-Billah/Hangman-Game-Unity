@@ -8,6 +8,15 @@ public class menumanager : MonoBehaviour
 {
     [SerializeField] Button PlayButton;
 
+    bool isTick = true;
+    [SerializeField] Sprite tickimg;
+    [SerializeField] Sprite crossimg;
+
+
+    //For fade out animation of the screen
+    [SerializeField] CanvasGroup fadeGroup;
+    [SerializeField] float fadeDuration = 1f;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -16,6 +25,24 @@ public class menumanager : MonoBehaviour
 
    public void LoadPlayScene()
     {
+        // SceneManager.LoadScene(1);
+
+        StartCoroutine(FadeAndLoad());
+    }
+
+    IEnumerator FadeAndLoad()
+    {
+        float time = 0;
+
+        fadeGroup.blocksRaycasts = true;
+
+        while (time < fadeDuration)
+        {
+            time += Time.deltaTime;
+            fadeGroup.alpha = time / fadeDuration;
+            yield return null;
+        }
+
         SceneManager.LoadScene(1);
     }
 
@@ -23,6 +50,14 @@ public class menumanager : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void ChangeSprite(Button btn)
+    {
+        Image img = btn.GetComponent<Image>();
+
+        isTick = !isTick; // toggle state
+        img.sprite = isTick ? tickimg : crossimg;
     }
 
 
