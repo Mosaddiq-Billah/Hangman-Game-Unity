@@ -1,10 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
-using Unity.VisualScripting;
-using UnityEngine;
+﻿using DG.Tweening;
 using UnityEngine.UI;
-using DG.Tweening;
+using TMPro; // for TMP_Text
+using UnityEngine;
+using System.Collections;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
@@ -55,6 +53,10 @@ public class GameManager : MonoBehaviour
 
     //Panels
     [SerializeField] public GameObject ParentPanel;
+
+    //Success Score Panel
+    [SerializeField] GameObject SuccessScorePanel;
+    [SerializeField] public GameObject LoseScorePanel;  
 
     private void Awake()
     {
@@ -172,6 +174,9 @@ public class GameManager : MonoBehaviour
           .OnComplete(() => ParentScreen.SetActive(false));
 
         BeginScreen.SetActive(false);
+
+
+
         InitializeButtons();
     }
 
@@ -248,8 +253,10 @@ public class GameManager : MonoBehaviour
         }
     }
     /// //////////////////////////////////////////////////////////////////////////////
-    private void StartNewRound()
+    public void StartNewRound()
     {
+        coinBar.SetActive(true);
+
         ParentScreen.SetActive(false);
 
         incorrectGuesses = 0;
@@ -266,12 +273,20 @@ public class GameManager : MonoBehaviour
 
     public void Restart()
     {
-        Invoke("RoundRestart", 2f);
+        //Invoke("RoundRestart", 2f);
+        Invoke("ShowRoundLostPanel", 2f);
+    }
+
+    public void ShowRoundLostPanel()
+    {
+        LoseScorePanel.SetActive(true);
+
+        StartCoroutine(DelayedPlayAnimation2());
     }
 
     public void RoundRestart()
     {
-
+        coinBar.SetActive(true);
         if (healthremaining == 0)
         {
             showHealthPanel();
@@ -465,10 +480,14 @@ public class GameManager : MonoBehaviour
             //  Invoke("InitializeGame", 1f); //wait 3 sec
             Debug.Log("Win");
 
-            ParentScreen.SetActive(true);
-            SuccessScreen.SetActive(true);
+            //Commented for adding the WINNING SCORE PANEL
 
-            Invoke("StartNewRound", 2f); //wait 6 sec
+            // ParentScreen.SetActive(true);
+            // SuccessScreen.SetActive(true);
+
+            // Invoke("StartNewRound", 2f); //wait 6 sec
+
+            ShowSuccessPanel();
         }
 
       //  if (incorrectGuesses == HangmanStages.Length || healthremaining == 0) //lose
@@ -512,8 +531,30 @@ public class GameManager : MonoBehaviour
     
     public void LoadMenu()
     {
+        // SceneManager.LoadScene(0);
+        StartCoroutine(FadeAndLoad());
+    }
+    
+    //For fade out animation of the screen
+    [SerializeField] CanvasGroup fadeGroup;
+    [SerializeField] float fadeDuration = 1f;
+    IEnumerator FadeAndLoad()
+    {
+        float time = 0;
+
+        fadeGroup.blocksRaycasts = true;
+
+        while (time < fadeDuration)
+        {
+            time += Time.deltaTime;
+            fadeGroup.alpha = time / fadeDuration;
+            yield return null;
+        }
+
         SceneManager.LoadScene(0);
     }
+
+
 
     public void showHealthPanel()
     {
@@ -531,5 +572,215 @@ public class GameManager : MonoBehaviour
 
         RoundRestart();
     }
+
+    void ShowSuccessPanel()
+    {
+        ParentScreen.SetActive(true);
+        SuccessScreen.SetActive(true);
+
+        // Invoke("StartNewRound", 2f); //wait 6 sec
+
+        //Access the Winning Screen Text object
+        ParentScreen.transform.GetChild(1).gameObject.SetActive(true);
+
+        CanvasGroup cg = ParentScreen.transform.GetChild(1).gameObject.GetComponent<CanvasGroup>();
+        RectTransform rect = ParentScreen.transform.GetChild(1).gameObject.GetComponent<RectTransform>();
+
+        rect.DOKill();
+        cg.DOKill();
+
+        rect.localScale = Vector3.one * 0.6f;
+        cg.alpha = 0;
+
+        cg.DOFade(1, 0.25f);
+        rect.DOScale(1f, 0.4f).SetEase(Ease.OutBack);
+
+        Invoke(nameof(HideSuccessScreen), 2f);
+    }
+    public TMP_Text coinText;   // assign in inspector
+    public int targetCoins = 500;
+    public float duration = 0.2f; // animation time
+
+    //Progress Bar
+    [SerializeField] private Image fillImage;
+    [SerializeField] private Image fillImage2;
+    [SerializeField] private float fillDuration = 1f;
+    [SerializeField] private float fillDuration2 = 0.5f;
+    [SerializeField] private float bounceStrength = 0.2f;
+    [SerializeField] private float bounceDuration = 0.3f;
+    [SerializeField] private float resetDelay = 0.1f;
+    [SerializeField] private bool loop = false;
+    [SerializeField] private int level;
+    [SerializeField] private TextMeshProUGUI levelText;
+    [SerializeField] private TextMeshProUGUI levelText2;
+
+    private Sequence sequence;
+    void HideSuccessScreen()
+    {
+        ParentScreen.transform.GetChild(1).gameObject.GetComponent<CanvasGroup>().DOFade(0, 0.2f)
+          .OnComplete(() => ParentScreen.transform.GetChild(1).gameObject.SetActive(false));
+
+        SuccessScorePanel.SetActive(true);
+
+        coinBar.SetActive(false);
+
+        StartCoroutine(CountCoins());
+
+        StartCoroutine(DelayedPlayAnimation());
+    }
+
+    IEnumerator DelayedPlayAnimation()
+    {
+        yield return null; // wait 1 frame
+        PlayAnimation();
+    }
+
+    IEnumerator CountCoins()
+    {
+        /* int startValue = 0;
+         float elapsed = 0f;
+
+         while (elapsed < duration * 2)
+         {
+             elapsed += Time.deltaTime;
+
+             float t = Mathf.Clamp01(elapsed / duration * 2); // ensures it reaches 1
+             int currentValue = Mathf.RoundToInt(Mathf.Lerp(startValue, targetCoins, t));
+
+             coinText.text = currentValue.ToString();
+             yield return null;
+         }
+
+         coinText.text = targetCoins.ToString();*/
+
+        yield return null; // wait 1 frame
+        CountCoinsDOTween();
+
+    }
+
+    public void CountCoinsDOTween()
+    {
+        int startValue = 0;
+
+        DOTween.To(
+            () => startValue,          // getter
+            x =>                     // setter
+            {
+                startValue = x;
+                coinText.text = x.ToString();
+            },
+            targetCoins,              // end value
+            duration                  // duration
+        ).SetEase(Ease.Linear);
+    }
+
+    public void PlayAnimation()
+    {
+        level++;
+
+        fillImage.fillAmount = 0f;
+
+        sequence?.Kill(); // kill previous sequence if exists
+        sequence = DOTween.Sequence();
+
+        // Fill animation
+        sequence.Append(
+            fillImage.DOFillAmount(1f, fillDuration).SetEase(Ease.OutCubic)
+        );
+
+        // Bounce the fill bar
+        sequence.Append(
+            fillImage.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
+        );
+
+        // Change level text after fill is complete
+        sequence.AppendCallback(() =>
+        {
+            levelText.text = "Level " + level.ToString();
+        });
+
+        // Bounce the level text
+        sequence.Append(
+            levelText.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
+        );
+
+        // Small delay then reset
+        sequence.AppendInterval(resetDelay);
+        sequence.AppendCallback(() => fillImage.fillAmount = 0f);
+
+        // Reset scale (optional)
+        sequence.AppendCallback(() =>
+        {
+            fillImage.transform.localScale = Vector3.one;
+            levelText.transform.localScale = Vector3.one;
+        });
+
+        // Loop if needed
+       // if (loop)
+         //   sequence.SetLoops(-1, LoopType.Restart);
+    }
+
+
+    IEnumerator DelayedPlayAnimation2()
+    {
+        yield return null; // wait 1 frame
+        PlayAnimationLosefill();
+    }
+
+    //For Round Lost
+    public void PlayAnimationLosefill()
+    {
+        // level++;
+
+        levelText2.text = "Level " + level.ToString();
+
+        fillImage2.fillAmount = 0f;
+
+        sequence?.Kill(); // kill previous sequence if exists
+        sequence = DOTween.Sequence();
+
+        // Fill animation
+        sequence.Append(
+            fillImage2.DOFillAmount(0.5f, fillDuration2).SetEase(Ease.OutCubic)
+        );
+
+        // Bounce the fill bar
+        sequence.Append(
+            fillImage2.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
+        );
+
+        // Change level text after fill is complete
+       /* sequence.AppendCallback(() =>
+        {
+           // level++;
+
+            levelText2.text = "Level " + level.ToString();
+        });*/
+
+        // Bounce the level text
+        sequence.Append(
+            levelText2.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
+        );
+
+        // Small delay then reset
+       // sequence.AppendInterval(resetDelay);
+       // sequence.AppendCallback(() => fillImage2.fillAmount = 0f);
+
+        // Reset scale (optional)
+        sequence.AppendCallback(() =>
+        {
+            fillImage2.transform.localScale = Vector3.one;
+            levelText2.transform.localScale = Vector3.one;
+        });
+
+        // Loop if needed
+        // if (loop)
+        //   sequence.SetLoops(-1, LoopType.Restart);
+    }
+
+    /*  private void OnDestroy()
+      {
+          sequence?.Kill();
+      }*/
 
 }
