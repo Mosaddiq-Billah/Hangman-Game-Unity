@@ -72,7 +72,13 @@ public class GameManager : MonoBehaviour
         for (int i = 0; i < btns.Length; i++)
         {
             btns[i].gameObject.SetActive(false);
+            
+            btns[i].transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = Color.white;
+            
         }
+
+        
+            
 
         wordContainer.SetActive(false);
 
@@ -210,6 +216,8 @@ public class GameManager : MonoBehaviour
 
     }
 
+    //WHEN THE ROUND RESTARTS, THE TEXT COLOR OF THE BUTTON IS STILL WHITE, TRY TO RESET THE COLOR OF THE BUTTON TEXT
+
     public void InitializeGame()
     {
         coinsText.text = coinsValue.ToString();
@@ -217,11 +225,13 @@ public class GameManager : MonoBehaviour
         //reset data back to original state
         incorrectGuesses = 0;
         correctGuesses = 0;
-       
+
         /*if (healthremaining == 0)
         {
             healthremaining = 3;
         }*/
+
+      //  clickedButton.transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = Color.white;
 
 
         UpdateHealthUI();
@@ -250,11 +260,19 @@ public class GameManager : MonoBehaviour
         foreach (char letter in word)
         {
             var temp = Instantiate(letterContainer, wordContainer.transform);
+            temp.gameObject.transform.localScale = Vector3.zero;
+            temp.gameObject.transform.DOScale(1f, 0.5f).SetEase(Ease.OutBack);
         }
     }
     /// //////////////////////////////////////////////////////////////////////////////
     public void StartNewRound()
     {
+
+        for (int i = 0; i < btns.Length; i++)
+        {
+            btns[i].transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = Color.white;
+        }
+
         coinBar.SetActive(true);
 
         ParentScreen.SetActive(false);
@@ -286,12 +304,21 @@ public class GameManager : MonoBehaviour
 
     public void RoundRestart()
     {
+
+        for (int i = 0; i < btns.Length; i++)
+        {
+            btns[i].transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = Color.white;
+        }
+
         coinBar.SetActive(true);
         if (healthremaining == 0)
         {
             showHealthPanel();
             return;
         }
+
+
+
 
         ParentScreen.SetActive(false);
 
@@ -415,6 +442,8 @@ public class GameManager : MonoBehaviour
                 correctGuesses++;
                 wordContainer.GetComponentsInChildren<TextMeshProUGUI>()[i].text = inputLetter; //checks which letter has been got correct //Representing the letter which has been correctly guessed
                 clickedButton.GetComponent<Image>().color = Color.green;
+
+                clickedButton.transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = Color.white;
             }
         }
         if (letterInWord == false)
@@ -429,6 +458,8 @@ public class GameManager : MonoBehaviour
             CharacterAnimManager.Instance.StartAnimation(incorrectGuesses-1);
 
             clickedButton.GetComponent<Image>().color = Color.red;
+
+            clickedButton.transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = Color.white;
 
          
 
@@ -787,5 +818,32 @@ public class GameManager : MonoBehaviour
       {
           sequence?.Kill();
       }*/
+
+
+    public RectTransform startPoint;
+    public RectTransform hintBarIcon;
+    public GameObject hintFlyPrefab;
+    public Canvas canvas;
+
+    public void PlayHintFly()
+    {
+        // spawn icon under canvas (NOT inside layout groups)
+        GameObject icon = Instantiate(hintFlyPrefab, canvas.transform);
+
+        RectTransform iconRect = icon.GetComponent<RectTransform>();
+
+        // set start position
+        iconRect.position = startPoint.position;
+        iconRect.localScale = Vector3.one * 0.8f;
+
+        // animate to target
+        iconRect.DOMove(hintBarIcon.position, 0.6f)
+            .SetEase(Ease.InOutQuad);
+
+        iconRect.DOScale(0.3f, 0.6f);
+
+        // destroy after animation
+        Destroy(icon, 0.65f);
+    }
 
 }

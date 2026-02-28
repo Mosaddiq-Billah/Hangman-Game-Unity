@@ -26,7 +26,8 @@ public class PanelBounce : MonoBehaviour
         cg.DOFade(1, 0.25f);
         rect.DOScale(1f, 0.4f).SetEase(Ease.OutBack);
 
-        
+      //  rect.localScale = Vector3.one;
+       // cg.localScale = Vector3.one;
     }
 
    
