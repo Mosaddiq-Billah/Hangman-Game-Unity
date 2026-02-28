@@ -615,14 +615,19 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI levelText2;
 
     private Sequence sequence;
+
+    [SerializeField] ParticleSystem confetti;
     void HideSuccessScreen()
     {
         ParentScreen.transform.GetChild(1).gameObject.GetComponent<CanvasGroup>().DOFade(0, 0.2f)
           .OnComplete(() => ParentScreen.transform.GetChild(1).gameObject.SetActive(false));
 
         SuccessScorePanel.SetActive(true);
+        confetti.Play();
 
         coinBar.SetActive(false);
+
+
 
         StartCoroutine(CountCoins());
 
