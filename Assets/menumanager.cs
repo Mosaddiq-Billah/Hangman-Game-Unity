@@ -15,7 +15,7 @@ public class menumanager : MonoBehaviour
 
     //For fade out animation of the screen
     [SerializeField] CanvasGroup fadeGroup;
-    [SerializeField] float fadeDuration = 1f;
+    [SerializeField] float fadeDuration = 1f; //1.00
 
     // Start is called before the first frame update
     void Start()
