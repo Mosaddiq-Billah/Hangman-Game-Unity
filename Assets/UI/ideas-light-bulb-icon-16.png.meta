@@ -128,7 +128,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ideas-light-bulb-icon-16_0: -3641078953055521437
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

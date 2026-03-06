@@ -152,7 +152,9 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      heart-basic-flat-style_0: 7998807018692377889
+      heart-basic-flat-style_1: -6317860346783409061
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

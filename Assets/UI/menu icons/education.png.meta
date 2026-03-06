@@ -176,7 +176,10 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      education_0: -1409831941713524067
+      education_1: -1413698940977600141
+      education_2: -4760639104078061522
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -128,7 +128,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ropeee_black_0: -1795898461263318595
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

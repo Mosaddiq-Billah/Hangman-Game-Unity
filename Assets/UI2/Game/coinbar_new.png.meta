@@ -128,7 +128,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      coinbar_new_0: 6010171070335382734
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

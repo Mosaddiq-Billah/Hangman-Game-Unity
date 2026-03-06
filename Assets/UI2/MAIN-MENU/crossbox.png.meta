@@ -152,7 +152,9 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      crossbox_0: -6918832537267825041
+      crossbox_1: 3430265468328230467
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

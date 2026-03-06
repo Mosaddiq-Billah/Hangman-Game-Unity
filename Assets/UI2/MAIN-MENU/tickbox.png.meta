@@ -152,7 +152,9 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      tickbox_0: -1316222748298887494
+      tickbox_1: -9002138154587105435
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

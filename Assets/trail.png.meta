@@ -368,7 +368,18 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      trail_0: 3891857546046155858
+      trail_1: -5167439674785571031
+      trail_10: -7977160979432630894
+      trail_2: -8082466221918222698
+      trail_3: 2529054485317983088
+      trail_4: -3811524098232006967
+      trail_5: 4256209426344955409
+      trail_6: 6425670431258964180
+      trail_7: 6894056012419862014
+      trail_8: 8760137109776141642
+      trail_9: 4549972057711637242
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -224,7 +224,12 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      emptyfill_0: -2797739830041030331
+      emptyfill_1: -2268144881438490150
+      emptyfill_2: 1911044986882770518
+      emptyfill_3: 5436159404639898391
+      emptyfill_4: -4138349238923818630
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

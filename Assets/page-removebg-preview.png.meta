@@ -128,7 +128,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      page-removebg-preview_0: 7065760202690408974
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
