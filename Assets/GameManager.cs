@@ -1,9 +1,12 @@
 ﻿using DG.Tweening;
-using UnityEngine.UI;
+using System.Collections;
+using System.Collections.Generic;
 using TMPro; // for TMP_Text
 using UnityEngine;
-using System.Collections;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+//using UnityEngine.UIElements;
+//using UnityEngine.UIElements;
 
 public class GameManager : MonoBehaviour
 {
@@ -12,7 +15,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject wordContainer;
     [SerializeField] GameObject keyboardContainer;
     [SerializeField] GameObject letterContainer;
-    [SerializeField] GameObject[] HangmanStages;
+    [SerializeField] public GameObject[] HangmanStages;
     [SerializeField] GameObject letterButton;
     [SerializeField] TextAsset possibleWord;
 
@@ -56,7 +59,21 @@ public class GameManager : MonoBehaviour
 
     //Success Score Panel
     [SerializeField] GameObject SuccessScorePanel;
-    [SerializeField] public GameObject LoseScorePanel;  
+    [SerializeField] public GameObject LoseScorePanel;
+
+
+
+    //Bot Manager
+    [SerializeField] int numberOfBots = 3;
+    private BotPlayer[] bots;
+
+    
+
+
+    public bool CompetitionMode;
+
+
+
 
     private void Awake()
     {
@@ -89,7 +106,17 @@ public class GameManager : MonoBehaviour
         Hintbar.gameObject.SetActive(false);
 
 
-            InitializeGame();
+       // InitializeGame();
+
+        /* if (CompetitionMode)
+         {
+             StartCompetition();
+         }
+
+         else
+         {
+             InitializeGame();
+         }*/
 
         hintButton.onClick.AddListener(UseHint);
     }
@@ -184,6 +211,16 @@ public class GameManager : MonoBehaviour
 
 
         InitializeButtons();
+
+
+        if (CompetitionMode)
+        {
+            StartCompetition(); //For bots mode
+
+            SetInitialRanking();
+
+        }
+        
     }
 
     public void InitializeButtons()
@@ -434,6 +471,51 @@ public class GameManager : MonoBehaviour
     {
         bool letterInWord = false;
 
+        if (CompetitionMode)
+        {
+            for (int i = 0; i < word.Length; i++)
+            {
+                if (inputLetter == word[i].ToString())
+                {
+                    letterInWord = true;
+                    correctGuesses++;
+                    wordContainer.GetComponentsInChildren<TextMeshProUGUI>()[i].text = inputLetter; //checks which letter has been got correct //Representing the letter which has been correctly guessed
+                    clickedButton.GetComponent<Image>().color = Color.green;
+
+                    clickedButton.transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = Color.white;
+
+                    // MoveBotToTop();
+
+                    SetRank();
+
+                }
+            }
+            if (letterInWord == false)
+            {
+                incorrectGuesses++;
+
+                //  healthremaining--;
+                //  UpdateHealthUI();
+
+                HangmanStages[incorrectGuesses - 1].SetActive(true);
+
+                CharacterAnimManager.Instance.StartAnimation(incorrectGuesses - 1);
+
+                clickedButton.GetComponent<Image>().color = Color.red;
+
+                clickedButton.transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = Color.white;
+
+
+
+            }
+
+            //   MoveBotToTop();
+
+            CheckOutcome();
+            return;
+        }
+
+
         for (int i = 0; i < word.Length; i++)
         {
             if(inputLetter == word[i].ToString())
@@ -497,6 +579,18 @@ public class GameManager : MonoBehaviour
     private void CheckOutcome()
     {
        // TextMeshProUGUI[] letters = wordContainer.GetComponentsInChildren<TextMeshProUGUI>();
+       
+        if (CompetitionMode)
+        {
+            if (correctGuesses == word.Length)
+            {
+                //  MoveBotToTop();
+                BotFinished();
+            }
+
+            return;
+        }
+
 
         if (correctGuesses == word.Length) //win
         {
@@ -846,4 +940,152 @@ public class GameManager : MonoBehaviour
         Destroy(icon, 0.65f);
     }
 
+
+    //Here in this function below.. it must link with the initialize game method. 
+    //
+
+    void StartCompetition()
+    {
+
+        int botCount = 5;
+        bots = new BotPlayer[botCount];
+
+        InitializeGame();
+
+        //---------------------------------------------
+        for (int i = 0; i < bots.Length; i++)
+        {
+            BotPlayer bot = new BotPlayer("Bot_" + (i + 1), GameManager.instance.word, Random.Range(Time.deltaTime, 0.05f));
+
+            bots[i] = bot;
+
+            StartCoroutine(bots[i].SolveWord(
+                letter => BotGuessLetter(letter, bot),
+                () => BotFinished(bot)
+            ));
+        }
+    }
+
+    [SerializeField] GameObject botname; //For testing
+
+    [SerializeField] RectTransform[] botUI; // ADDED
+
+    int occuppiedRank = 0;
+
+
+    void BotGuessLetter(string letter, BotPlayer bot)
+    {
+        Debug.Log(bot.Name + " guessed: " + letter);
+
+        //For testing
+        // botname.transform.SetSiblingIndex(0); //This will set the position of the name image, just need to give it a smooth animation
+
+
+        for (int i = 0; i < word.Length; i++)
+        {
+            if (word.Contains(letter))
+            {
+                Debug.Log("Guessed Correct by: " + bot.Name + " Word: " + letter);
+
+                SetRank(bot);
+
+
+               // MoveBotToTop(bot); // if the guess is correct
+            }
+        }
+        return;   
+    }
+
+    //Also check if the player or bot completes their game, then it is their i.e. the rank
+
+    void BotFinished(BotPlayer bot = null)
+    {
+       // Debug.Log(bot.Name + " Finished");
+
+        Debug.Log(bot != null ? bot.Name + " Finished" : "Player Finished");
+
+        if (bot != null)
+        {
+            // AnimateLeaderboard(bot);
+
+            int botIndex = int.Parse(bot.Name.Split('_')[1]) - 1;
+            //  RectTransform botRect = botUI[botIndex];
+
+
+            botUI[botIndex].SetSiblingIndex(occuppiedRank);
+
+            Debug.Log(bot.Name + " Occuppied Rank " + occuppiedRank);
+
+            occuppiedRank++;
+
+        }
+
+        else
+        {
+            // AnimateLeaderboard();
+
+            botUI[5].SetSiblingIndex(occuppiedRank);
+
+            Debug.Log("Player Occuppied Rank " + occuppiedRank);
+
+            occuppiedRank++;
+        }
+
+        
+
+    }
+
+    RectTransform GetBotRect(BotPlayer bot)
+    {
+        // Map bot names to UI indices
+        for (int i = 1; i < botUI.Length; i++)
+        {
+            if (bot.Name.Contains(i.ToString()))
+                return botUI[i];
+        }
+        return null;
+    }
+
+   // private List<RectTransform> finishedUI = new List<RectTransform>();
+
+    void MoveBotToTop(BotPlayer bot = null)
+    {
+
+    }
+
+    void CheckRanking()
+    {
+
+    }
+
+    void SetRank(BotPlayer bot = null)
+    {
+        if (bot == null)
+        {
+           // RectTransform playerRect = botUI[5];
+
+            botUI[5].SetSiblingIndex(occuppiedRank); //changed from 0 to the variable
+        }
+
+        else
+        {
+            int botIndex = int.Parse(bot.Name.Split('_')[1]) - 1;
+          //  RectTransform botRect = botUI[botIndex];
+           
+            
+            botUI[botIndex].SetSiblingIndex(occuppiedRank); //changed from 0 to the variable
+
+        }   
+    }
+
+    //Works accurately
+    void SetInitialRanking()
+    {
+        botUI[0].SetSiblingIndex(4);
+        botUI[1].SetSiblingIndex(3);
+        botUI[2].SetSiblingIndex(2);
+        botUI[3].SetSiblingIndex(1);
+        botUI[4].SetSiblingIndex(0);
+        botUI[5].SetSiblingIndex(5);
+    }
 }
