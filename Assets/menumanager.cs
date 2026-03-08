@@ -20,13 +20,15 @@ public class menumanager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        GameManager.CompetitionMode = false;
+
         PlayButton.onClick.AddListener(LoadPlayScene);
     }
 
    public void LoadPlayScene()
     {
         // SceneManager.LoadScene(1);
-
+        GameManager.CompetitionMode = false;
         StartCoroutine(FadeAndLoad());
     }
 
@@ -60,6 +62,14 @@ public class menumanager : MonoBehaviour
         img.sprite = isTick ? tickimg : crossimg;
     }
 
+
+    //Competition Mode button
+
+    public void CompetitionMode()
+    {
+        GameManager.CompetitionMode = true; //Also do the same for the ONE PLAYER MODE TOO
+        StartCoroutine(FadeAndLoad());
+    }
 
 
 }

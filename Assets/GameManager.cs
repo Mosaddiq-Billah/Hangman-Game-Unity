@@ -70,10 +70,21 @@ public class GameManager : MonoBehaviour
     
 
 
-    public bool CompetitionMode;
+    public static bool CompetitionMode;
+
+    public GameObject RankPanel_Parent;
+    public GameObject RankTitle;
+
+    //Screen for Winning the competition
+    public GameObject CompetitionWinner_Panel;
+    public TextMeshProUGUI CompetitionWinner_Name;
 
 
 
+    //public void ModeType()
+    //{
+    //    CompetitionMode = !CompetitionMode;
+    //}
 
     private void Awake()
     {
@@ -105,6 +116,9 @@ public class GameManager : MonoBehaviour
         Healthbar.gameObject.SetActive(false);
         Hintbar.gameObject.SetActive(false);
 
+        RankPanel_Parent.SetActive(false);
+        RankTitle.SetActive(false);
+        
 
        // InitializeGame();
 
@@ -220,7 +234,12 @@ public class GameManager : MonoBehaviour
             SetInitialRanking();
 
         }
-        
+
+        else
+        {
+            InitializeGame();
+        }
+
     }
 
     public void InitializeButtons()
@@ -238,6 +257,19 @@ public class GameManager : MonoBehaviour
         coinBar.gameObject.SetActive(true);
         Healthbar.gameObject.SetActive(true);
         Hintbar.gameObject.SetActive(true);
+
+
+        if (CompetitionMode)
+        {
+            RankPanel_Parent.SetActive(true);
+            RankTitle.SetActive(true);
+            coinBar.gameObject.SetActive(false);
+            Healthbar.gameObject.SetActive(false);
+            Hintbar.gameObject.SetActive(false);
+            //hintButton.gameObject.SetActive(false);
+        }
+
+        
 
         for (int i = 0; i < btns.Length; i++)
         {
@@ -294,12 +326,15 @@ public class GameManager : MonoBehaviour
 
         //generate new word
         word = generateWord().ToUpper();
+        Debug.Log("Generating word" + word);
         foreach (char letter in word)
         {
             var temp = Instantiate(letterContainer, wordContainer.transform);
             temp.gameObject.transform.localScale = Vector3.zero;
             temp.gameObject.transform.DOScale(1f, 0.5f).SetEase(Ease.OutBack);
         }
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(wordContainer.GetComponent<RectTransform>()); //added
     }
     /// //////////////////////////////////////////////////////////////////////////////
     public void StartNewRound()
@@ -585,7 +620,13 @@ public class GameManager : MonoBehaviour
             if (correctGuesses == word.Length)
             {
                 //  MoveBotToTop();
-                BotFinished();
+               BotFinished();
+            }
+
+            if (incorrectGuesses == HangmanStages.Length) //lose
+            {
+                
+              Debug.Log("Lose");            
             }
 
             return;
@@ -754,7 +795,7 @@ public class GameManager : MonoBehaviour
 
 
 
-        StartCoroutine(CountCoins());
+       // StartCoroutine(CountCoins());
 
         StartCoroutine(DelayedPlayAnimation());
     }
@@ -914,35 +955,33 @@ public class GameManager : MonoBehaviour
       }*/
 
 
-    public RectTransform startPoint;
-    public RectTransform hintBarIcon;
-    public GameObject hintFlyPrefab;
-    public Canvas canvas;
+    /*  public RectTransform startPoint;
+      public RectTransform hintBarIcon;
+      public GameObject hintFlyPrefab;
+      public Canvas canvas;
 
-    public void PlayHintFly()
-    {
-        // spawn icon under canvas (NOT inside layout groups)
-        GameObject icon = Instantiate(hintFlyPrefab, canvas.transform);
+      public void PlayHintFly()
+      {
+          // spawn icon under canvas (NOT inside layout groups)
+          GameObject icon = Instantiate(hintFlyPrefab, canvas.transform);
 
-        RectTransform iconRect = icon.GetComponent<RectTransform>();
+          RectTransform iconRect = icon.GetComponent<RectTransform>();
 
-        // set start position
-        iconRect.position = startPoint.position;
-        iconRect.localScale = Vector3.one * 0.8f;
+          // set start position
+          iconRect.position = startPoint.position;
+          iconRect.localScale = Vector3.one * 0.8f;
 
-        // animate to target
-        iconRect.DOMove(hintBarIcon.position, 0.6f)
-            .SetEase(Ease.InOutQuad);
+          // animate to target
+          iconRect.DOMove(hintBarIcon.position, 0.6f)
+              .SetEase(Ease.InOutQuad);
 
-        iconRect.DOScale(0.3f, 0.6f);
+          iconRect.DOScale(0.3f, 0.6f);
 
-        // destroy after animation
-        Destroy(icon, 0.65f);
-    }
+          // destroy after animation
+          Destroy(icon, 0.65f);
+      }*/
 
 
-    //Here in this function below.. it must link with the initialize game method. 
-    //
 
     void StartCompetition()
     {
@@ -990,17 +1029,17 @@ public class GameManager : MonoBehaviour
                 SetRank(bot);
 
 
-               // MoveBotToTop(bot); // if the guess is correct
+                // MoveBotToTop(bot); // if the guess is correct
             }
         }
-        return;   
+        return;
     }
 
     //Also check if the player or bot completes their game, then it is their i.e. the rank
 
     void BotFinished(BotPlayer bot = null)
     {
-       // Debug.Log(bot.Name + " Finished");
+        // Debug.Log(bot.Name + " Finished");
 
         Debug.Log(bot != null ? bot.Name + " Finished" : "Player Finished");
 
@@ -1020,6 +1059,7 @@ public class GameManager : MonoBehaviour
 
         }
 
+        //we can add the win panel here too
         else
         {
             // AnimateLeaderboard();
@@ -1029,40 +1069,30 @@ public class GameManager : MonoBehaviour
             Debug.Log("Player Occuppied Rank " + occuppiedRank);
 
             occuppiedRank++;
+
+            CompetitionWinner_Panel.SetActive(true);
+
+            CompetitionWinner_Name.text = "Player";
+
+
         }
 
-        
-
-    }
-
-    RectTransform GetBotRect(BotPlayer bot)
-    {
-        // Map bot names to UI indices
-        for (int i = 1; i < botUI.Length; i++)
+        if (occuppiedRank == 5) //you can change this accordingly when do you want to end the game
         {
-            if (bot.Name.Contains(i.ToString()))
-                return botUI[i];
+            CompetitionWinner_Panel.SetActive(true);
+
+           TextMeshProUGUI winner = RankPanel_Parent.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>();
+
+            CompetitionWinner_Name.text = winner.text;
+
         }
-        return null;
-    }
-
-   // private List<RectTransform> finishedUI = new List<RectTransform>();
-
-    void MoveBotToTop(BotPlayer bot = null)
-    {
-
-    }
-
-    void CheckRanking()
-    {
-
     }
 
     void SetRank(BotPlayer bot = null)
     {
         if (bot == null)
         {
-           // RectTransform playerRect = botUI[5];
+            // RectTransform playerRect = botUI[5];
 
             botUI[5].SetSiblingIndex(occuppiedRank); //changed from 0 to the variable
         }
@@ -1070,12 +1100,12 @@ public class GameManager : MonoBehaviour
         else
         {
             int botIndex = int.Parse(bot.Name.Split('_')[1]) - 1;
-          //  RectTransform botRect = botUI[botIndex];
-           
-            
+            //  RectTransform botRect = botUI[botIndex];
+
+
             botUI[botIndex].SetSiblingIndex(occuppiedRank); //changed from 0 to the variable
 
-        }   
+        }
     }
 
     //Works accurately
@@ -1087,5 +1117,23 @@ public class GameManager : MonoBehaviour
         botUI[3].SetSiblingIndex(1);
         botUI[4].SetSiblingIndex(0);
         botUI[5].SetSiblingIndex(5);
+    }
+
+    //Assign it to the Round Restart button
+    public void RestartCompetition()
+    {
+        //Disable the winner panel - DONE
+        //Ranking would be set to default - DONE
+        //Occuppied rank would be set to 0 - DONE
+        //Creation of bots again (by calling the startCompetition)
+        //Generation of the word 
+        //Take help from the Restart round function
+
+        CompetitionWinner_Panel.SetActive(false);
+
+        SetInitialRanking();
+        occuppiedRank = 0;
+
+        StartCompetition();
     }
 }
