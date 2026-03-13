@@ -12,7 +12,7 @@ public class Levels_script : MonoBehaviour
     public static bool JourneyMode;
 
 
-    Dictionary<int, string> Level = new Dictionary<int, string>()
+    public Dictionary<int, string> Level = new Dictionary<int, string>()
     {
         {1, "Tech"},
         {2, "Animals"},
@@ -21,8 +21,21 @@ public class Levels_script : MonoBehaviour
         {5, "Countries"},
         {6, "Sports" },
         {7, "Food" },
-        {8, "Personalities" }
+        {8, "Personalities" },
+        {9, "Professions" },
+        {10, "Body Parts" },
+        {11, "Holidays"},
+        {12, "Books" },
+        {13, "Movies Genre" },
+        {14, "Abstract" }
     };
+
+    public static Levels_script instance;
+
+    private void Awake()
+    {
+        instance = this;
+    }
 
 
     // Start is called before the first frame update
@@ -49,9 +62,15 @@ public class Levels_script : MonoBehaviour
             PlayerPrefs.SetInt("SelectedLevel", 0);
         }
 
+        if (!PlayerPrefs.HasKey("SelectedCategory"))
+        {
+            PlayerPrefs.SetString("SelectedCategory", Level[1]); //Level 1 - Tech
+        }
+
         else
         {
             unlockedLevels = PlayerPrefs.GetInt("UnlockedLevel");
+            PlayerPrefs.GetInt("SelectedCategory");
         }
 
         CheckLevels();       

@@ -1,0 +1,16 @@
+{
+  "categories": [
+    {
+      "name": "Tech",
+      "words": ["computer", "cpu", "mouse", "keyboard"]
+    },
+    {
+      "name": "Animals",
+      "words": ["football", "cricket", "tennis"]
+    },
+    {
+      "name": "Cars",
+      "words": ["lion", "tiger", "elephant"]
+    }
+  ]
+}

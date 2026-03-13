@@ -17,12 +17,28 @@ public class menumanager : MonoBehaviour
     [SerializeField] CanvasGroup fadeGroup;
     [SerializeField] float fadeDuration = 1f; //1.00
 
+
+    [Header("Background Themes")]
+    [SerializeField] GameObject[] BackgroundTheme_btns;
+
     // Start is called before the first frame update
     void Start()
     {
         GameManager.CompetitionMode = false;
 
-        PlayButton.onClick.AddListener(LoadPlayScene);
+      //  PlayButton.onClick.AddListener(LoadPlayScene);
+
+
+        if (!PlayerPrefs.HasKey("ThemeSelected"))
+        {
+            PlayerPrefs.SetInt("ThemeSelected", 0);
+        }
+
+        else
+        {
+            PlayerPrefs.GetInt("ThemeSelected");
+        }
+
     }
 
    public void LoadPlayScene()
@@ -70,6 +86,36 @@ public class menumanager : MonoBehaviour
         GameManager.CompetitionMode = true; //Also do the same for the ONE PLAYER MODE TOO
         StartCoroutine(FadeAndLoad());
     }
+
+
+
+    public void OnBackgroundSelection(int index)
+    {
+        foreach (GameObject go in BackgroundTheme_btns)
+        {
+            go.transform.GetChild(0).gameObject.SetActive(false);
+        }
+
+        BackgroundTheme_btns[index].gameObject.transform.GetChild(0).gameObject.SetActive(true);
+
+
+        PlayerPrefs.SetInt("ThemeSelected", index);
+
+    }
+
+
+    //For category Selection buttons
+    //Plus allowing the PlayerPref to set the theme in the game manager
+
+    public void WordSelection(int categoryIndex)
+    {
+        GameManager.CompetitionMode = false;
+
+        PlayerPrefs.SetString("SelectedCategory", Levels_script.instance.Level[categoryIndex]);
+
+        StartCoroutine(FadeAndLoad());
+    }
+
 
 
 }

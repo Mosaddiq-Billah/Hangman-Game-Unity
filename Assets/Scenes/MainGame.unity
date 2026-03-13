@@ -1408,7 +1408,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &82875314
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10566,7 +10566,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &733382905
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11880,8 +11880,6 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 523541552}
-  - {fileID: 1764546943}
   - {fileID: 1175699715}
   - {fileID: 82875314}
   - {fileID: 1675383000}
@@ -11889,15 +11887,17 @@ RectTransform:
   - {fileID: 1287497418}
   - {fileID: 1360437529}
   - {fileID: 733382905}
-  - {fileID: 1248606160}
   - {fileID: 775662785}
+  - {fileID: 523541552}
+  - {fileID: 1764546943}
+  - {fileID: 497874500}
+  - {fileID: 1952984815}
+  - {fileID: 2091872534}
+  - {fileID: 1248606160}
   - {fileID: 1988140734}
   - {fileID: 358323617}
   - {fileID: 942356628}
   - {fileID: 1641693589}
-  - {fileID: 497874500}
-  - {fileID: 1952984815}
-  - {fileID: 2091872534}
   - {fileID: 1374522503}
   - {fileID: 1919086002}
   - {fileID: 1778566090}
@@ -13362,7 +13362,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &942356628
 RectTransform:
   m_ObjectHideFlags: 0
@@ -20855,7 +20855,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1175699715
 RectTransform:
   m_ObjectHideFlags: 0
