@@ -1,16 +1,60 @@
 {
-  "categories": [
-    {
-      "name": "Tech",
-      "words": ["computer", "cpu", "mouse", "keyboard"]
-    },
-    {
-      "name": "Animals",
-      "words": ["football", "cricket", "tennis"]
-    },
-    {
-      "name": "Cars",
-      "words": ["lion", "tiger", "elephant"]
-    }
-  ]
+    "categories": [
+        {
+            "name": "Tech",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        },
+        {
+            "name": "Animals",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        },
+        {
+            "name": "Cars",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        },
+        {
+            "name": "Fruits",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        },
+        {
+            "name": "Countries",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        },
+        {
+            "name": "Sports",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        },
+        {
+            "name": "Food",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        },
+        {
+            "name": "Personalities",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        },
+        {
+            "name": "Professions",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        },
+        {
+            "name": "Body Parts",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        },
+        {
+            "name": "Holidays",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        },
+        {
+            "name": "Books",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        },
+        {
+            "name": "Movies Genre",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        },
+        {
+            "name": "Abstract",
+            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+        }
+    ]
 }

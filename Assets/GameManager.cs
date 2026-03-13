@@ -21,7 +21,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] public GameObject[] AstronautsStages;
 
     [SerializeField] GameObject letterButton;
+
+    [Header("Words Content File")]
     [SerializeField] TextAsset possibleWord;
+    WordCollection wordCollection;
 
     [SerializeField] string word;
     private int incorrectGuesses, correctGuesses;
@@ -113,6 +116,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
 
+        wordCollection = JsonUtility.FromJson<WordCollection>(possibleWord.text);
 
 
         //Checking if whether it is journey mode
@@ -551,9 +555,26 @@ public class GameManager : MonoBehaviour
 
     private string generateWord()
     {
-        string[] wordList = possibleWord.text.Split('\n');
-        string line = wordList[(Random.Range(0, wordList.Length-1))];
-        return line.Substring(0, line.Length - 1);
+        //string[] wordList = possibleWord.text.Split('\n');
+        //string line = wordList[(Random.Range(0, wordList.Length-1))];
+        //return line.Substring(0, line.Length - 1);
+
+
+        string categoryName = PlayerPrefs.GetString("SelectedCategory");
+
+        foreach (Category category in wordCollection.categories)
+        {
+            if (category.name == categoryName)
+            {
+                string[] words = category.words;
+
+                string randomWord = words[Random.Range(0, words.Length)];
+
+                return randomWord;
+            }
+        }
+        Debug.Log("Category not found in json file");
+        return ""; // fallback if category not found
     }
 
     public void CheckLetter(string inputLetter, Button clickedButton)
@@ -1231,4 +1252,17 @@ public class GameManager : MonoBehaviour
 
         StartCompetition();
     }
+}
+
+[System.Serializable]
+public class Category
+{
+    public string name;
+    public string[] words;
+}
+
+[System.Serializable]
+public class WordCollection
+{
+    public Category[] categories;
 }
