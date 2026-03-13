@@ -39,6 +39,15 @@ public class Levels_script : MonoBehaviour
         }
 
 
+        if (!PlayerPrefs.HasKey("JourneyMode"))
+        {
+            PlayerPrefs.SetInt("JourneyMode", 0);
+        }
+
+        if(!PlayerPrefs.HasKey("SelectedLevel")){
+            
+            PlayerPrefs.SetInt("SelectedLevel", 0);
+        }
 
         else
         {
@@ -61,7 +70,7 @@ public class Levels_script : MonoBehaviour
         }
     }
     
-
+    //Assigned to the level button
     public void LevelType(int level)
     {
         JourneyMode = true;
@@ -69,7 +78,13 @@ public class Levels_script : MonoBehaviour
         string category = Level[level];
         PlayerPrefs.SetString("SelectedCategory", category);
 
+
+
         SceneManager.LoadScene("MainGame");
+
+
+        PlayerPrefs.SetInt("SelectedLevel", level);   // store clicked level
+        PlayerPrefs.SetInt("JourneyMode", 1);
     }
 
 }

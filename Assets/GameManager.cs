@@ -16,6 +16,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject keyboardContainer;
     [SerializeField] GameObject letterContainer;
     [SerializeField] public GameObject[] HangmanStages;
+
+    [Header("Astronauts Hangman")]
+    [SerializeField] public GameObject[] AstronautsStages;
+
     [SerializeField] GameObject letterButton;
     [SerializeField] TextAsset possibleWord;
 
@@ -75,16 +79,29 @@ public class GameManager : MonoBehaviour
     public GameObject RankPanel_Parent;
     public GameObject RankTitle;
 
+
+
     //Screen for Winning the competition
     public GameObject CompetitionWinner_Panel;
     public TextMeshProUGUI CompetitionWinner_Name;
 
-
+    [Header("Title Category")]
+    [SerializeField] TextMeshProUGUI CategoryTitle;
 
     //public void ModeType()
     //{
     //    CompetitionMode = !CompetitionMode;
     //}
+
+
+
+    [Header("Journey Mode")]
+    [SerializeField] bool JourneyMode;
+
+
+    [Header("Themes Background Parent")]
+    [SerializeField] GameObject SketchBackground;
+    [SerializeField] GameObject AstronautBackground;
 
     private void Awake()
     {
@@ -95,6 +112,26 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+
+
+
+        //Checking if whether it is journey mode
+        int journeymode = PlayerPrefs.GetInt("JourneyMode");
+
+        if(journeymode == 0)
+        {
+            JourneyMode = false;
+        }
+
+        if (journeymode == 1)
+        {
+            JourneyMode = true;
+        }
+
+        Debug.Log("//" + journeymode);
+        
+        
+
         // InitializeButtons();
 
         for (int i = 0; i < btns.Length; i++)
@@ -119,6 +156,8 @@ public class GameManager : MonoBehaviour
         RankPanel_Parent.SetActive(false);
         RankTitle.SetActive(false);
         
+        CategoryTitle.gameObject.SetActive(false);
+
 
        // InitializeGame();
 
@@ -258,6 +297,8 @@ public class GameManager : MonoBehaviour
         Healthbar.gameObject.SetActive(true);
         Hintbar.gameObject.SetActive(true);
 
+        CategoryTitle.gameObject.SetActive(true);
+
 
         if (CompetitionMode)
         {
@@ -267,9 +308,17 @@ public class GameManager : MonoBehaviour
             Healthbar.gameObject.SetActive(false);
             Hintbar.gameObject.SetActive(false);
             //hintButton.gameObject.SetActive(false);
+
+            CategoryTitle.gameObject.SetActive(false);
         }
 
         
+
+        if (Levels_script.JourneyMode)
+        {
+            CategoryTitle.text = PlayerPrefs.GetString("SelectedCategory");
+        }
+
 
         for (int i = 0; i < btns.Length; i++)
         {
@@ -405,6 +454,11 @@ public class GameManager : MonoBehaviour
 
         StartSameWord();
 
+
+        if (AstronautBackground.activeInHierarchy)
+        {
+            astronauts_animation.instance.ResetAstronauts();
+        }
 
         /*if (healthremaining == 0)
         {
@@ -570,9 +624,23 @@ public class GameManager : MonoBehaviour
           //  healthremaining--;
           //  UpdateHealthUI();
 
-            HangmanStages[incorrectGuesses - 1].SetActive(true);
+           
+           // HangmanStages[incorrectGuesses - 1].SetActive(true);
+           // CharacterAnimManager.Instance.StartAnimation(incorrectGuesses-1); //Plays the animation for the pencil
+            
+            //For adding new theme
+            if (SketchBackground.activeInHierarchy)
+            {
+              CharacterAnimManager.Instance.StartAnimation(incorrectGuesses - 1); //Plays the animation for the pencil
+              HangmanStages[incorrectGuesses - 1].SetActive(true);
+            }
 
-            CharacterAnimManager.Instance.StartAnimation(incorrectGuesses-1);
+            if (AstronautBackground.activeInHierarchy)
+            {
+                astronauts_animation.instance.StartAnimationAstronaut(incorrectGuesses - 1);
+            }
+
+
 
             clickedButton.GetComponent<Image>().color = Color.red;
 
@@ -623,7 +691,7 @@ public class GameManager : MonoBehaviour
                BotFinished();
             }
 
-            if (incorrectGuesses == HangmanStages.Length) //lose
+            if (incorrectGuesses == HangmanStages.Length || incorrectGuesses == AstronautsStages.Length) //lose
             {
                 
               Debug.Log("Lose");            
@@ -653,11 +721,26 @@ public class GameManager : MonoBehaviour
 
             // Invoke("StartNewRound", 2f); //wait 6 sec
 
+            if (JourneyMode)
+            {   //Check if it is not an already unlocked Level
+                int selectedLevel = PlayerPrefs.GetInt("SelectedLevel");
+                int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel");
+
+                //PlayerPrefs.SetInt("UnlockedLevel", PlayerPrefs.GetInt("UnlockedLevel")+1);
+
+                if (selectedLevel == unlockedLevel)
+                {
+                    PlayerPrefs.SetInt("UnlockedLevel", unlockedLevel + 1);
+                }
+
+            }
+
+
             ShowSuccessPanel();
         }
 
       //  if (incorrectGuesses == HangmanStages.Length || healthremaining == 0) //lose
-        if (incorrectGuesses == HangmanStages.Length) //lose
+        if (incorrectGuesses == HangmanStages.Length || incorrectGuesses == AstronautsStages.Length) //lose
         {
             healthremaining--;
             UpdateHealthUI();
@@ -985,16 +1068,20 @@ public class GameManager : MonoBehaviour
 
     void StartCompetition()
     {
+        Time.timeScale = 1; //ADDED
 
         int botCount = 5;
         bots = new BotPlayer[botCount];
 
         InitializeGame();
 
+
+
         //---------------------------------------------
         for (int i = 0; i < bots.Length; i++)
         {
-            BotPlayer bot = new BotPlayer("Bot_" + (i + 1), GameManager.instance.word, Random.Range(Time.deltaTime, 0.05f));
+           // BotPlayer bot = new BotPlayer("Bot_" + (i + 1), GameManager.instance.word, Random.Range(Time.deltaTime, 0.05f));
+            BotPlayer bot = new BotPlayer("Bot_" + (i + 1), GameManager.instance.word, Random.Range(0.5f, 0.9f));
 
             bots[i] = bot;
 
@@ -1059,7 +1146,7 @@ public class GameManager : MonoBehaviour
 
         }
 
-        //we can add the win panel here too
+        //we can add the win panel here
         else
         {
             // AnimateLeaderboard();
@@ -1072,20 +1159,28 @@ public class GameManager : MonoBehaviour
 
             CompetitionWinner_Panel.SetActive(true);
 
-            CompetitionWinner_Name.text = "Player";
+            CompetitionWinner_Name.text = "You";
 
-
+            Invoke("DelayStop", 2f); //ADDED
         }
 
         if (occuppiedRank == 5) //you can change this accordingly when do you want to end the game
         {
             CompetitionWinner_Panel.SetActive(true);
 
+          // TextMeshProUGUI winner = RankPanel_Parent.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>();
            TextMeshProUGUI winner = RankPanel_Parent.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>();
 
-            CompetitionWinner_Name.text = winner.text;
+            //CompetitionWinner_Name.text = winner.text;
+            CompetitionWinner_Name.text = bot.Name;
 
+            Invoke("DelayStop", 2f); //ADDED
         }
+    }
+
+    void DelayStop()
+    {
+        Time.timeScale = 0; //ADDED
     }
 
     void SetRank(BotPlayer bot = null)

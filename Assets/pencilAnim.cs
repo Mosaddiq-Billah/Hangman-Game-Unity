@@ -10,8 +10,14 @@ public class pencilAnim : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        anim = GetComponent<Animator>();
-        StartCoroutine(PlaySequence());
+
+        if (gameObject.activeInHierarchy)
+        {
+            anim = GetComponent<Animator>();
+            StartCoroutine(PlaySequence());
+        }
+
+        
     }
 
     System.Collections.IEnumerator PlaySequence()
