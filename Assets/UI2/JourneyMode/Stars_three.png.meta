@@ -176,7 +176,10 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Stars_three_0: -5609708067967530745
+      Stars_three_1: 7365320257279449186
+      Stars_three_2: 7662213318720010706
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

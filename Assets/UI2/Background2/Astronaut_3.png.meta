@@ -128,7 +128,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Astronaut_3_0: -6949485671165254732
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

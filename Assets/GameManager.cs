@@ -75,7 +75,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] public GameObject LoseScorePanel;
 
 
-
+    [Header("CompetitionMode")]
     //Bot Manager
     [SerializeField] int numberOfBots = 3;
     private BotPlayer[] bots;
@@ -87,6 +87,9 @@ public class GameManager : MonoBehaviour
 
     public GameObject RankPanel_Parent;
     public GameObject RankTitle;
+
+    [SerializeField] private Image CompetitionFill_image_Level;
+    [SerializeField] private TextMeshProUGUI Competition_text_level;
 
 
 
@@ -105,8 +108,8 @@ public class GameManager : MonoBehaviour
 
 
     [Header("Journey Mode")]
-    [SerializeField] bool JourneyMode;
-    [SerializeField] int JourneyRounds;
+    [SerializeField] public static bool JourneyMode;
+    [SerializeField]  int JourneyRounds;
 
 
     [Header("Themes Background Parent")]
@@ -122,6 +125,9 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+
+        Debug.Log("Journey mode: " + JourneyMode);
+        Debug.Log("CompetitionMode: " + CompetitionMode);
 
         //if (JourneyMode)
         //{
@@ -244,7 +250,8 @@ public class GameManager : MonoBehaviour
             && !PlayerPrefs.HasKey("Incorrect")
             && !PlayerPrefs.HasKey("Perfect")
             && !PlayerPrefs.HasKey("TotalRounds")
-            && !PlayerPrefs.HasKey("UserLevel"))
+            && !PlayerPrefs.HasKey("UserLevel")
+            && !PlayerPrefs.HasKey("coins"))
         {
             PlayerPrefs.SetInt("CorrectGuesses", 0);
             PlayerPrefs.SetInt("Incorrect", 0);
@@ -252,6 +259,8 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt("TotalRounds", 0);
 
             PlayerPrefs.SetFloat("level", 0f);
+
+            PlayerPrefs.SetInt("coins", 100);
         }
 
         else
@@ -262,6 +271,9 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.GetInt("TotalRounds");
 
             PlayerPrefs.GetFloat("level");
+
+            PlayerPrefs.GetInt("coins");
+            
         }
 
 
@@ -324,7 +336,8 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        coinsText.text = coinsValue.ToString();
+       // coinsText.text = coinsValue.ToString();
+        coinsText.text = PlayerPrefs.GetInt("coins").ToString();
         CheckOutcome();
     }
 
@@ -402,6 +415,8 @@ public class GameManager : MonoBehaviour
 
         CategoryTitle.gameObject.SetActive(true);
 
+        coinsText.text = PlayerPrefs.GetInt("coins").ToString();
+        coinsValue = PlayerPrefs.GetInt("coins");
 
         if (CompetitionMode)
         {
@@ -446,7 +461,30 @@ public class GameManager : MonoBehaviour
 
     public void InitializeGame()
     {
-        coinsText.text = coinsValue.ToString();
+        //if (PlayerPrefs.GetInt("competition") == 0 || PlayerPrefs.GetInt("JourneyMode") == 1)
+        //{
+        //    JourneyMode = true;
+        //    CompetitionMode = false;
+        //}
+
+        //if (PlayerPrefs.GetInt("competition") == 1 )
+        //{
+        //    JourneyMode = false;
+        //    CompetitionMode = true;
+        //}
+
+        //if (PlayerPrefs.GetInt("competition") == 2)
+        //{
+        //    PlayerPrefs.SetInt("JourneyMode", 0);
+        //    JourneyMode = false;
+        //    CompetitionMode = false;
+        //}
+
+        Debug.Log("Journey Mode: " + JourneyMode);
+        Debug.Log("Competition Mode " + CompetitionMode);
+
+        // coinsText.text = coinsValue.ToString();
+        coinsText.text = PlayerPrefs.GetInt("coins").ToString();
 
         //reset data back to original state
         incorrectGuesses = 0;
@@ -462,7 +500,7 @@ public class GameManager : MonoBehaviour
 
         UpdateHealthUI();
 
-        coinsValue = 1000;
+      //  coinsValue = 1000;
 
         foreach (Button child in keyboardContainer.GetComponentsInChildren<Button>())
         {
@@ -503,11 +541,19 @@ public class GameManager : MonoBehaviour
     /// //////////////////////////////////////////////////////////////////////////////
     public void StartNewRound()
     {
+        if (!CompetitionMode && !JourneyMode)
+        {
+            SuccessScorePanel.SetActive(false);
+        }
 
         for (int i = 0; i < btns.Length; i++)
         {
             btns[i].transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = Color.white;
         }
+
+
+
+
 
         coinBar.SetActive(true);
 
@@ -522,7 +568,8 @@ public class GameManager : MonoBehaviour
 
         StartNewWord();
 
-        coinsText.text = coinsValue.ToString();
+       // coinsText.text = coinsValue.ToString();
+        coinsText.text = PlayerPrefs.GetInt("coins").ToString();
     }
 
     public void Restart()
@@ -565,7 +612,8 @@ public class GameManager : MonoBehaviour
         ClearWord();
         ResetStages();
 
-        coinsText.text = coinsValue.ToString();
+      //  coinsText.text = coinsValue.ToString();
+        coinsText.text = PlayerPrefs.GetInt("coins").ToString();
 
         StartSameWord();
 
@@ -868,7 +916,9 @@ public class GameManager : MonoBehaviour
               //  letters[i].color = Color.green;
             }
 
-            coinsValue += 500;
+              coinsValue += 500;
+            PlayerPrefs.SetInt("coins", PlayerPrefs.GetInt("coins") + 500);
+            //coinsValue = PlayerPrefs.GetInt("coins");
 
             //  Invoke("InitializeGame", 1f); //wait 3 sec
             Debug.Log("Win");
@@ -980,8 +1030,11 @@ public class GameManager : MonoBehaviour
             }
 
 
-
-            ShowSuccessPanel();
+            if (!CompetitionMode)
+            {
+                ShowSuccessPanel();
+            }
+            
         }
 
       //  if (incorrectGuesses == HangmanStages.Length || healthremaining == 0) //lose
@@ -1017,6 +1070,9 @@ public class GameManager : MonoBehaviour
     public void BuyHints()
     {
         coinsValue -= hintCost;
+
+        PlayerPrefs.SetInt("coins", PlayerPrefs.GetInt("coins") - hintCost);
+
         remaininghints++;
         UpdateHintUI();
 
@@ -1064,6 +1120,9 @@ public class GameManager : MonoBehaviour
     public void BuyHealth()
     {
         coinsValue -= HealthCost;
+
+        PlayerPrefs.SetInt("coins", PlayerPrefs.GetInt("coins") - HealthCost);
+
         healthremaining += 3;
         UpdateHealthUI();
         ParentPanel.SetActive(false);
@@ -1133,22 +1192,32 @@ public class GameManager : MonoBehaviour
 
         levelText.text = "Level: " + PlayerPrefs.GetFloat("level").ToString();
 
-        NextRoundBtn_text.text = "Next Round";
-        NextRound_btn.onClick.AddListener(StartNewRound);
+        if (PlayerPrefs.GetInt("JourneyMode") == 0 || !JourneyMode)
+        {
+            NextRoundBtn_text.text = "Next Round";
+            NextRound_btn.onClick.AddListener(StartNewRound);
+        }
+       // NextRoundBtn_text.text = "Next Round";
+       // NextRound_btn.onClick.AddListener(StartNewRound);
 
-        if (JourneyMode)
+        if (JourneyMode || PlayerPrefs.GetInt("JourneyMode") == 1)
         {
             NextRoundBtn_text.text = "New Journey";
             NextRound_btn.onClick.AddListener(NextJourneyButton);
         }
 
-       // StartCoroutine(CountCoins());
+        StartCoroutine(CountCoins());
 
         StartCoroutine(DelayedPlayAnimation());
     }
 
-    void NextJourneyButton()
+    public void NextJourneyButton()
     {
+        if (JourneyMode)
+        {
+            SuccessScorePanel.SetActive(false);
+        }
+
         SceneManager.LoadScene(0);
     }
 
@@ -1160,21 +1229,21 @@ public class GameManager : MonoBehaviour
 
     IEnumerator CountCoins()
     {
-        /* int startValue = 0;
-         float elapsed = 0f;
+        int startValue = 0;
+        float elapsed = 0f;
 
-         while (elapsed < duration * 2)
-         {
-             elapsed += Time.deltaTime;
+        while (elapsed < duration * 2)
+        {
+            elapsed += Time.deltaTime;
 
-             float t = Mathf.Clamp01(elapsed / duration * 2); // ensures it reaches 1
-             int currentValue = Mathf.RoundToInt(Mathf.Lerp(startValue, targetCoins, t));
+            float t = Mathf.Clamp01(elapsed / duration * 2); // ensures it reaches 1
+            int currentValue = Mathf.RoundToInt(Mathf.Lerp(startValue, targetCoins, t));
 
-             coinText.text = currentValue.ToString();
-             yield return null;
-         }
+            coinText.text = currentValue.ToString();
+            yield return null;
+        }
 
-         coinText.text = targetCoins.ToString();*/
+        coinText.text = targetCoins.ToString();
 
         yield return null; // wait 1 frame
         CountCoinsDOTween();
@@ -1199,60 +1268,64 @@ public class GameManager : MonoBehaviour
 
     public void PlayAnimation()
     {
-        level++;
-
-        PlayerPrefs.SetFloat("level", PlayerPrefs.GetFloat("level") + level);
-
-        fillImage.fillAmount = 0f;
-
-        sequence?.Kill(); // kill previous sequence if exists
-        sequence = DOTween.Sequence();
-
-        //Need to check whether if the player has lost one match 
-        //then wins the next match so the bar can fill accordingly half
-
-        //if (level % 1 == 0.5)
-        //{
-        //    fillImage.fillAmount = 0.5f;
-        //}
-
-        // Fill animation
-        sequence.Append(
-            fillImage.DOFillAmount(1f, fillDuration).SetEase(Ease.OutCubic)
-        );
-
-        // Bounce the fill bar
-        sequence.Append(
-            fillImage.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
-        );
-
-        
-        // Change level text after fill is complete
-        sequence.AppendCallback(() =>
+        if (!CompetitionMode)
         {
-          //  levelText.text = "Level " + level.ToString();
-            levelText.text = "Level " + PlayerPrefs.GetFloat("level").ToString();
-        });
 
-        // Bounce the level text
-        sequence.Append(
-            levelText.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
-        );
+            level++;
 
-        // Small delay then reset
-        sequence.AppendInterval(resetDelay);
-        sequence.AppendCallback(() => fillImage.fillAmount = 0f);
+            PlayerPrefs.SetFloat("level", PlayerPrefs.GetFloat("level") + 1);
 
-        // Reset scale (optional)
-        sequence.AppendCallback(() =>
-        {
-            fillImage.transform.localScale = Vector3.one;
-            levelText.transform.localScale = Vector3.one;
-        });
+            fillImage.fillAmount = 0f;
 
-        // Loop if needed
-       // if (loop)
-         //   sequence.SetLoops(-1, LoopType.Restart);
+            sequence?.Kill(); // kill previous sequence if exists
+            sequence = DOTween.Sequence();
+
+            //Need to check whether if the player has lost one match 
+            //then wins the next match so the bar can fill accordingly half
+
+            //if (level % 1 == 0.5)
+            //{
+            //    fillImage.fillAmount = 0.5f;
+            //}
+
+            // Fill animation
+            sequence.Append(
+                fillImage.DOFillAmount(1f, fillDuration).SetEase(Ease.OutCubic)
+            );
+
+            // Bounce the fill bar
+            sequence.Append(
+                fillImage.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
+            );
+
+
+            // Change level text after fill is complete
+            sequence.AppendCallback(() =>
+            {
+                //  levelText.text = "Level " + level.ToString();
+                levelText.text = "Level " + PlayerPrefs.GetFloat("level").ToString();
+            });
+
+            // Bounce the level text
+            sequence.Append(
+                levelText.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
+            );
+
+            // Small delay then reset
+            sequence.AppendInterval(resetDelay);
+            sequence.AppendCallback(() => fillImage.fillAmount = 0f);
+
+            // Reset scale (optional)
+            sequence.AppendCallback(() =>
+            {
+                fillImage.transform.localScale = Vector3.one;
+                levelText.transform.localScale = Vector3.one;
+            });
+
+            // Loop if needed
+            // if (loop)
+            //   sequence.SetLoops(-1, LoopType.Restart);
+        }
     }
 
 
@@ -1265,53 +1338,56 @@ public class GameManager : MonoBehaviour
     //For Round Lost
     public void PlayAnimationLosefill()
     {
-        // level++;
-        PlayerPrefs.SetFloat("level", PlayerPrefs.GetFloat("level") + 0.5f);
-       // levelText2.text = "Level " + level.ToString();
-        levelText2.text = "Level " + PlayerPrefs.GetFloat("level");
-
-        fillImage2.fillAmount = 0f;
-
-        sequence?.Kill(); // kill previous sequence if exists
-        sequence = DOTween.Sequence();
-
-        // Fill animation
-        sequence.Append(
-            fillImage2.DOFillAmount(0.5f, fillDuration2).SetEase(Ease.OutCubic)
-        );
-
-        // Bounce the fill bar
-        sequence.Append(
-            fillImage2.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
-        );
-
-        // Change level text after fill is complete
-       /* sequence.AppendCallback(() =>
+        if (!CompetitionMode)
         {
-           // level++;
+            // level++;
+            PlayerPrefs.SetFloat("level", PlayerPrefs.GetFloat("level") + 0.5f);
+            // levelText2.text = "Level " + level.ToString();
+            levelText2.text = "Level " + PlayerPrefs.GetFloat("level");
 
-            levelText2.text = "Level " + level.ToString();
-        });*/
+            fillImage2.fillAmount = 0f;
 
-        // Bounce the level text
-        sequence.Append(
-            levelText2.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
-        );
+            sequence?.Kill(); // kill previous sequence if exists
+            sequence = DOTween.Sequence();
 
-        // Small delay then reset
-       // sequence.AppendInterval(resetDelay);
-       // sequence.AppendCallback(() => fillImage2.fillAmount = 0f);
+            // Fill animation
+            sequence.Append(
+                fillImage2.DOFillAmount(0.5f, fillDuration2).SetEase(Ease.OutCubic)
+            );
 
-        // Reset scale (optional)
-        sequence.AppendCallback(() =>
-        {
-            fillImage2.transform.localScale = Vector3.one;
-            levelText2.transform.localScale = Vector3.one;
-        });
+            // Bounce the fill bar
+            sequence.Append(
+                fillImage2.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
+            );
 
-        // Loop if needed
-        // if (loop)
-        //   sequence.SetLoops(-1, LoopType.Restart);
+            // Change level text after fill is complete
+            /* sequence.AppendCallback(() =>
+             {
+                // level++;
+
+                 levelText2.text = "Level " + level.ToString();
+             });*/
+
+            // Bounce the level text
+            sequence.Append(
+                levelText2.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
+            );
+
+            // Small delay then reset
+            // sequence.AppendInterval(resetDelay);
+            // sequence.AppendCallback(() => fillImage2.fillAmount = 0f);
+
+            // Reset scale (optional)
+            sequence.AppendCallback(() =>
+            {
+                fillImage2.transform.localScale = Vector3.one;
+                levelText2.transform.localScale = Vector3.one;
+            });
+
+            // Loop if needed
+            // if (loop)
+            //   sequence.SetLoops(-1, LoopType.Restart);
+        }
     }
 
     /*  private void OnDestroy()
@@ -1350,7 +1426,11 @@ public class GameManager : MonoBehaviour
 
     void StartCompetition()
     {
-        Time.timeScale = 1; //ADDED
+        // Time.timeScale = 1; //ADDED
+
+        Debug.Log("Journey Mode: " + JourneyMode);
+        Debug.Log("Competition Mode " + CompetitionMode);
+
 
         int botCount = 5;
         bots = new BotPlayer[botCount];
@@ -1381,7 +1461,7 @@ public class GameManager : MonoBehaviour
     int occuppiedRank = 0;
 
 
-    void BotGuessLetter(string letter, BotPlayer bot)
+    void BotGuessLetter(string letter = null, BotPlayer bot = null)
     {
         Debug.Log(bot.Name + " guessed: " + letter);
 
@@ -1431,6 +1511,8 @@ public class GameManager : MonoBehaviour
         //we can add the win panel here
         else
         {
+
+            StopAllCoroutines();
             // AnimateLeaderboard();
 
             botUI[5].SetSiblingIndex(occuppiedRank);
@@ -1443,11 +1525,23 @@ public class GameManager : MonoBehaviour
 
             CompetitionWinner_Name.text = "You";
 
-            Invoke("DelayStop", 2f); //ADDED
+            CompetitionPanel(true); //Will perform the fill image animation
+
+
+          //  foreach (BotPlayer gamebot in bots)
+          //  {
+             //  StopAllCoroutines();
+          //  }
+
+
+
+            //    Invoke("DelayStop", 2f); //ADDED
         }
 
         if (occuppiedRank == 5) //you can change this accordingly when do you want to end the game
         {
+            StopAllCoroutines();
+
             CompetitionWinner_Panel.SetActive(true);
 
           // TextMeshProUGUI winner = RankPanel_Parent.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>();
@@ -1456,9 +1550,126 @@ public class GameManager : MonoBehaviour
             //CompetitionWinner_Name.text = winner.text;
             CompetitionWinner_Name.text = bot.Name;
 
-            Invoke("DelayStop", 2f); //ADDED
+            CompetitionPanel(false);
+
+            // Invoke("DelayStop", 2f); //ADDED
+
+
         }
     }
+
+    //The player pref is increasing twice in competition mode
+
+    void CompetitionPanel(bool winState) //change it to bool afterwards
+    {
+        if (winState)
+        {
+            level++;
+
+            PlayerPrefs.SetFloat("level", PlayerPrefs.GetFloat("level") + 1);
+
+            CompetitionFill_image_Level.fillAmount = 0f;
+
+            sequence?.Kill(); // kill previous sequence if exists
+            sequence = DOTween.Sequence();
+
+            //Need to check whether if the player has lost one match 
+            //then wins the next match so the bar can fill accordingly half
+
+            //if (level % 1 == 0.5)
+            //{
+            //    fillImage.fillAmount = 0.5f;
+            //}
+
+            // Fill animation
+            sequence.Append(
+                CompetitionFill_image_Level.DOFillAmount(1f, fillDuration).SetEase(Ease.OutCubic)
+            );
+
+            // Bounce the fill bar
+            sequence.Append(
+                CompetitionFill_image_Level.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
+            );
+
+
+            // Change level text after fill is complete
+            sequence.AppendCallback(() =>
+            {
+                //  levelText.text = "Level " + level.ToString();
+                Competition_text_level.text = "Level " + PlayerPrefs.GetFloat("level").ToString();
+            });
+
+            // Bounce the level text
+            sequence.Append(
+                Competition_text_level.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
+            );
+
+            // Small delay then reset
+            sequence.AppendInterval(resetDelay);
+            sequence.AppendCallback(() => CompetitionFill_image_Level.fillAmount = 0f);
+
+            // Reset scale (optional)
+            sequence.AppendCallback(() =>
+            {
+                CompetitionFill_image_Level.transform.localScale = Vector3.one;
+                Competition_text_level.transform.localScale = Vector3.one;
+            });
+
+        }
+
+        //If the player loses the competition
+        else
+        {
+            // level++;
+            PlayerPrefs.SetFloat("level", PlayerPrefs.GetFloat("level") + 0.5f);
+            // levelText2.text = "Level " + level.ToString();
+            Competition_text_level.text = "Level " + PlayerPrefs.GetFloat("level");
+
+            CompetitionFill_image_Level.fillAmount = 0f;
+
+            sequence?.Kill(); // kill previous sequence if exists
+            sequence = DOTween.Sequence();
+
+            // Fill animation
+            sequence.Append(
+                CompetitionFill_image_Level.DOFillAmount(0.5f, fillDuration2).SetEase(Ease.OutCubic)
+            );
+
+            // Bounce the fill bar
+            sequence.Append(
+                CompetitionFill_image_Level.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
+            );
+
+            // Change level text after fill is complete
+            /* sequence.AppendCallback(() =>
+             {
+                // level++;
+
+                 levelText2.text = "Level " + level.ToString();
+             });*/
+
+            // Bounce the level text
+            sequence.Append(
+                Competition_text_level.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
+            );
+
+            // Small delay then reset
+            // sequence.AppendInterval(resetDelay);
+            // sequence.AppendCallback(() => fillImage2.fillAmount = 0f);
+
+            // Reset scale (optional)
+            sequence.AppendCallback(() =>
+            {
+                CompetitionFill_image_Level.transform.localScale = Vector3.one;
+                Competition_text_level.transform.localScale = Vector3.one;
+            });
+
+            // Loop if needed
+            // if (loop)
+            //   sequence.SetLoops(-1, LoopType.Restart);
+        }
+    }
+
 
     void DelayStop()
     {
@@ -1506,12 +1717,19 @@ public class GameManager : MonoBehaviour
         //Generation of the word 
         //Take help from the Restart round function
 
+        Debug.Log("Journey Mode: " + JourneyMode);
+        Debug.Log("Competition Mode " + CompetitionMode);
+
         CompetitionWinner_Panel.SetActive(false);
 
         SetInitialRanking();
         occuppiedRank = 0;
 
         StartCompetition();
+
+        JourneyMode = false;
+        CompetitionMode = true;
+
     }
 }
 

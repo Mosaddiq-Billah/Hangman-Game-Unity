@@ -28,6 +28,7 @@ public class menumanager : MonoBehaviour
     void Start()
     {
         GameManager.CompetitionMode = false;
+        GameManager.JourneyMode = false;
 
       //  PlayButton.onClick.AddListener(LoadPlayScene);
 
@@ -41,6 +42,11 @@ public class menumanager : MonoBehaviour
         {
             PlayerPrefs.GetInt("ThemeSelected");
         }
+
+
+        PlayerPrefs.SetInt("JourneyMode", 0);
+        PlayerPrefs.SetInt("competition", 2);
+
 
     }
 
@@ -86,7 +92,11 @@ public class menumanager : MonoBehaviour
 
     public void CompetitionMode()
     {
-        GameManager.CompetitionMode = true; //Also do the same for the ONE PLAYER MODE TOO
+        GameManager.CompetitionMode = true;
+        GameManager.JourneyMode = false; //Also do the same for the ONE PLAYER MODE TOO
+
+        PlayerPrefs.SetInt("JourneyMode", 0);
+
         StartCoroutine(FadeAndLoad());
     }
 
@@ -176,6 +186,9 @@ public class menumanager : MonoBehaviour
             
 
         GameManager.CompetitionMode = false;
+        GameManager.JourneyMode = false;
+
+        PlayerPrefs.GetInt("competition", 2);
 
         string category = Levels_script.instance.Level[categoryIndex];
 
@@ -186,6 +199,14 @@ public class menumanager : MonoBehaviour
         StartCoroutine(FadeAndLoad());
     }
 
+
+    public void CompetitionModeEnable()
+    {
+        GameManager.CompetitionMode = true;
+        GameManager.JourneyMode = false;
+
+        PlayerPrefs.GetInt("competition", 1);
+    }
 
 
 }

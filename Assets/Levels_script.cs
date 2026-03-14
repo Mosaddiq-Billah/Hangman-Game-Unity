@@ -117,6 +117,8 @@ public class Levels_script : MonoBehaviour
     {
         JourneyMode = true;
 
+        GameManager.JourneyMode = true;
+
         string category = Level[level];
         PlayerPrefs.SetString("SelectedCategory", category);
 
@@ -127,10 +129,18 @@ public class Levels_script : MonoBehaviour
 
         PlayerPrefs.SetInt("SelectedLevel", level);   // store clicked level
         PlayerPrefs.SetInt("JourneyMode", 1);
+      //  PlayerPrefs.GetInt("competition", 1);
 
         PlayerPrefs.SetInt("ThemeSelected", Random.Range(0, 2));
 
+
+        
+
+
         SceneManager.LoadScene("MainGame");
+
+
+
     }
 
 }
