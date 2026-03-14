@@ -106,6 +106,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Journey Mode")]
     [SerializeField] bool JourneyMode;
+    [SerializeField] int JourneyRounds;
 
 
     [Header("Themes Background Parent")]
@@ -261,6 +262,17 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.GetInt("TotalRounds");
 
             PlayerPrefs.GetFloat("level");
+        }
+
+
+        if (!PlayerPrefs.HasKey("Stars"))
+        {
+            PlayerPrefs.SetInt("Stars", 0);
+        }
+
+        else
+        {
+            PlayerPrefs.GetInt("Stars");
         }
 
     }
@@ -558,10 +570,10 @@ public class GameManager : MonoBehaviour
         StartSameWord();
 
 
-        if (AstronautBackground.activeInHierarchy)
-        {
-            astronauts_animation.instance.ResetAstronauts();
-        }
+        //if (AstronautBackground.activeInHierarchy)
+        //{
+        //    astronauts_animation.instance.ResetAstronauts();
+        //}
 
         /*if (healthremaining == 0)
         {
@@ -590,8 +602,21 @@ public class GameManager : MonoBehaviour
 
     private void ResetStages()
     {
-        foreach (GameObject stage in HangmanStages)
-            stage.SetActive(false);
+        if (SketchBackground.activeInHierarchy)
+        {
+            foreach (GameObject stage in HangmanStages)
+            {
+                stage.SetActive(false);
+            }
+        }
+
+        if (AstronautBackground.activeInHierarchy)
+        {
+            astronauts_animation.instance.ResetAstronauts();
+        }
+
+       // foreach (GameObject stage in HangmanStages)
+       //     stage.SetActive(false);
     }
 
     private void StartNewWord()
@@ -799,6 +824,8 @@ public class GameManager : MonoBehaviour
         hintNumberTxt.text = remaininghints.ToString();
     }
 
+    int StarsEarned = 0; //ADDED
+
     private void CheckOutcome()
     {
        // TextMeshProUGUI[] letters = wordContainer.GetComponentsInChildren<TextMeshProUGUI>();
@@ -854,9 +881,35 @@ public class GameManager : MonoBehaviour
             // Invoke("StartNewRound", 2f); //wait 6 sec
 
             if (JourneyMode)
-            {   //Check if it is not an already unlocked Level
+            {
+                
+
+                //Check if it is not an already unlocked Level
                 int selectedLevel = PlayerPrefs.GetInt("SelectedLevel");
                 int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel");
+
+
+                string starKey = "LevelStars_" + selectedLevel;
+
+                int previousStars = PlayerPrefs.GetInt(starKey, 0);
+
+                Dictionary<int, string> Level = new Dictionary<int, string>()
+                 {
+                    {0, "Tech"},
+                    {1, "Animals"},
+                    {2, "Cars"},
+                    {3, "Fruits"},
+                    {4, "Countries"},
+                    {5, "Sports" },
+                    {6, "Food" },
+                    {7, "Personalities" },
+                    {8, "Professions" },
+                    {9, "Body Parts" },
+                    {10, "Holidays"},
+                    {11, "Books" },
+                    {12, "Movies Genre" },
+                    {13, "Abstract" }
+                 };
 
                 //PlayerPrefs.SetInt("UnlockedLevel", PlayerPrefs.GetInt("UnlockedLevel")+1);
 
@@ -864,6 +917,11 @@ public class GameManager : MonoBehaviour
                 {
                     PlayerPrefs.SetInt("UnlockedLevel", unlockedLevel + 1);
                 }
+
+                //if (StarsEarned > previousStars)
+                //{
+                //    PlayerPrefs.SetInt(starKey, StarsEarned);
+                //}
 
             }
 
@@ -873,7 +931,55 @@ public class GameManager : MonoBehaviour
             if (incorrectGuesses == 0)
             {
                 PlayerPrefs.SetInt("Perfect", PlayerPrefs.GetInt("Perfect") + 1);
+
+                if (JourneyMode)
+                {
+
+                    int selectedLevel = PlayerPrefs.GetInt("SelectedLevel");
+                    int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel");
+
+
+                    string starKey = "LevelStars_" + selectedLevel;
+
+                    int previousStars = PlayerPrefs.GetInt(starKey, 0);
+
+
+                    StarsEarned = 3;
+                    // PlayerPrefs.SetInt("Stars", 3);
+
+                    if (StarsEarned > previousStars)
+                    {
+                        PlayerPrefs.SetInt(starKey, StarsEarned);
+                    }
+
+                   // PlayerPrefs.SetInt(starKey, starsEarned);
+                }
             }
+
+            if(JourneyMode && incorrectGuesses > 0)
+            {
+                int selectedLevel = PlayerPrefs.GetInt("SelectedLevel");
+                int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel");
+
+
+                string starKey = "LevelStars_" + selectedLevel;
+
+                int previousStars = PlayerPrefs.GetInt(starKey, 0);
+
+
+                StarsEarned = 2;
+                // PlayerPrefs.SetInt("Stars", 3);
+
+                if (StarsEarned > previousStars)
+                {
+                    PlayerPrefs.SetInt(starKey, StarsEarned);
+                }
+
+                
+               // PlayerPrefs.SetInt("Stars", 2);
+            }
+
+
 
             ShowSuccessPanel();
         }

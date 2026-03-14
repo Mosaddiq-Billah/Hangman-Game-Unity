@@ -11,6 +11,8 @@ public class Levels_script : MonoBehaviour
 
     public static bool JourneyMode;
 
+  //  [SerializeField] GameObject[] Stars;
+
 
     public Dictionary<int, string> Level = new Dictionary<int, string>()
     {
@@ -73,19 +75,40 @@ public class Levels_script : MonoBehaviour
             PlayerPrefs.GetInt("SelectedCategory");
         }
 
+
+
         CheckLevels();       
     }
 
-    void CheckLevels() //check in python if this represents tuple
+    void CheckLevels()
     {
         foreach (GameObject btnGameObject in TotallevelBtns)
         {
             btnGameObject.gameObject.GetComponent<Button>().interactable = false;
         }
 
+        
+
         for (int i = 0; i < unlockedLevels; i++)
         {
             TotallevelBtns[i].GetComponent<Button>().interactable = true;
+
+            int stars = PlayerPrefs.GetInt("LevelStars_" + (i+1), 0);
+
+            // Reset all stars first
+            for (int j = 0; j < 3; j++)
+            {
+               // TotallevelBtns[i].transform.GetChild(j + 1).gameObject.SetActive(false);
+                TotallevelBtns[i].transform.GetChild(j + 1).gameObject.GetComponent<Button>().interactable = false;
+            }
+
+            for (int j = 0; j < stars; j++)
+            {
+               // TotallevelBtns[i].transform.GetChild(j+1).gameObject.SetActive(true);
+                TotallevelBtns[i].transform.GetChild(j+1).GetComponent<Button>().interactable = true;
+            }
+
+            
         }
     }
     
