@@ -12,6 +12,12 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
 
+    [Header("Cartoon Background Parent")]
+    [SerializeField] GameObject HangmanParent;
+
+    [Header("Astronaut Background Parent")]
+    [SerializeField] GameObject Astronaut_HangmanParent;
+
     [SerializeField] GameObject wordContainer;
     [SerializeField] GameObject keyboardContainer;
     [SerializeField] GameObject letterContainer;
@@ -115,6 +121,54 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+
+        if (PlayerPrefs.GetInt("ThemeSelected") == 0)
+        {
+            SketchBackground.SetActive(true);
+            AstronautBackground.SetActive(false);
+
+            HangmanParent.SetActive(true);
+            Astronaut_HangmanParent.SetActive(false);
+
+            foreach (GameObject HangmanStage in HangmanStages)
+            {
+                HangmanStage.SetActive(true);
+                //HangmanStage.transform.GetChild(0).gameObject.SetActive(true);
+                //HangmanStage.transform.GetChild(1).gameObject.SetActive(true);
+                //HangmanStage.transform.GetChild(2).gameObject.SetActive(true);
+                //HangmanStage.transform.GetChild(3).gameObject.SetActive(true);
+                //HangmanStage.transform.GetChild(4).gameObject.SetActive(true);
+                //HangmanStage.transform.GetChild(5).gameObject.SetActive(true);
+                //HangmanStage.transform.GetChild(6).gameObject.SetActive(true);
+            }
+
+            foreach (GameObject astronaut in AstronautsStages)
+            {
+                astronaut.SetActive(false);
+            }
+
+        }
+
+        if (PlayerPrefs.GetInt("ThemeSelected") == 1)
+        {
+            SketchBackground.SetActive(false);
+            AstronautBackground.SetActive(true);
+
+            HangmanParent.SetActive(false);
+            Astronaut_HangmanParent.SetActive(true);
+
+            foreach (GameObject HangmanStage in HangmanStages)
+            {
+                HangmanStage.SetActive(false);
+            }
+
+            foreach (GameObject astronaut in AstronautsStages)
+            {
+                astronaut.SetActive(true);
+            }
+        }
+
+
 
         wordCollection = JsonUtility.FromJson<WordCollection>(possibleWord.text);
 
@@ -323,6 +377,11 @@ public class GameManager : MonoBehaviour
             CategoryTitle.text = PlayerPrefs.GetString("SelectedCategory");
         }
 
+        if (!Levels_script.JourneyMode || !CompetitionMode)
+        {
+            CategoryTitle.text = PlayerPrefs.GetString("SelectedCategory");
+        }
+
 
         for (int i = 0; i < btns.Length; i++)
         {
@@ -372,10 +431,17 @@ public class GameManager : MonoBehaviour
             Destroy(child.gameObject);
         }
 
-        foreach (GameObject stage in HangmanStages)
+        if (SketchBackground.activeInHierarchy)
         {
-            stage.SetActive(false);
+            foreach (GameObject stage in HangmanStages)
+            {
+                stage.SetActive(false);
+            }
         }
+        //foreach (GameObject stage in HangmanStages)
+        //{
+        //    stage.SetActive(false);
+        //}
 
         //generate new word
         word = generateWord().ToUpper();

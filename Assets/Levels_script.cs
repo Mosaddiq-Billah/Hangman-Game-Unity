@@ -14,20 +14,20 @@ public class Levels_script : MonoBehaviour
 
     public Dictionary<int, string> Level = new Dictionary<int, string>()
     {
-        {1, "Tech"},
-        {2, "Animals"},
-        {3, "Cars"},
-        {4, "Fruits"},
-        {5, "Countries"},
-        {6, "Sports" },
-        {7, "Food" },
-        {8, "Personalities" },
-        {9, "Professions" },
-        {10, "Body Parts" },
-        {11, "Holidays"},
-        {12, "Books" },
-        {13, "Movies Genre" },
-        {14, "Abstract" }
+        {0, "Tech"},
+        {1, "Animals"},
+        {2, "Cars"},
+        {3, "Fruits"},
+        {4, "Countries"},
+        {5, "Sports" },
+        {6, "Food" },
+        {7, "Personalities" },
+        {8, "Professions" },
+        {9, "Body Parts" },
+        {10, "Holidays"},
+        {11, "Books" },
+        {12, "Movies Genre" },
+        {13, "Abstract" }
     };
 
     public static Levels_script instance;

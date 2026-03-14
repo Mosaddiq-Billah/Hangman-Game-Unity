@@ -109,9 +109,65 @@ public class menumanager : MonoBehaviour
 
     public void WordSelection(int categoryIndex)
     {
+
+        string categoryWord = string.Empty;
+
+        switch (categoryIndex)
+        {
+            case 1:
+                categoryWord = "Tech";
+                break;
+            case 2:
+                categoryWord = "Animals";
+                break;
+            case 3:
+                categoryWord = "Cars";
+                break;
+            case 4:
+                categoryWord = "Fruits";
+                break;
+            case 5:
+                categoryWord = "Countries";
+                break;
+            case 6:
+                categoryWord = "Sports";
+                break;
+            case 7:
+                categoryWord = "Food";
+                break;
+            case 8:
+                categoryWord = "Personalities";
+                break;
+            case 9:
+                categoryWord = "Professions";
+                break;
+            case 10:
+                categoryWord = "Body Parts";
+                break;
+            case 11:
+                categoryWord = "Holidays";
+                break;
+            case 12:
+                categoryWord = "Books";
+                break;
+            case 13:
+                categoryWord = "Movies Genre";
+                break;
+            case 14:
+                categoryWord = "Abstract";
+                break;
+            default:
+                break;
+            }
+            
+
         GameManager.CompetitionMode = false;
 
-        PlayerPrefs.SetString("SelectedCategory", Levels_script.instance.Level[categoryIndex]);
+        string category = Levels_script.instance.Level[categoryIndex];
+
+        PlayerPrefs.SetString("SelectedCategory", category);
+
+        Debug.Log("category is: " + category);
 
         StartCoroutine(FadeAndLoad());
     }

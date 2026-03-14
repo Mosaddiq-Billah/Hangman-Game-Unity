@@ -19676,6 +19676,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d85311c407df7884f890893389e28ae6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  HangmanParent: {fileID: 733382904}
+  Astronaut_HangmanParent: {fileID: 942356627}
   wordContainer: {fileID: 1287497417}
   keyboardContainer: {fileID: 1360437528}
   letterContainer: {fileID: 7446712033858428197, guid: 436960a1111219240bcf14b5f562fa01, type: 3}
