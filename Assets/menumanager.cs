@@ -7,6 +7,10 @@ using UnityEngine.UI;
 
 public class menumanager : MonoBehaviour
 {
+
+    public static menumanager instance;
+
+
     [SerializeField] Button PlayButton;
 
     bool isTick = true;
@@ -22,7 +26,15 @@ public class menumanager : MonoBehaviour
     [Header("Background Themes")]
     [SerializeField] GameObject[] BackgroundTheme_btns;
 
-    
+
+    [Header("Sounds")]
+    [SerializeField] AudioClip[] SoundEffects;
+
+
+    private void Awake()
+    {
+        instance = this;
+    }
 
     // Start is called before the first frame update
     void Start()
