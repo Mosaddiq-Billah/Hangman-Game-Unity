@@ -99,11 +99,15 @@ public class Levels_script : MonoBehaviour
 
 
 
-        SceneManager.LoadScene("MainGame");
+        
 
 
         PlayerPrefs.SetInt("SelectedLevel", level);   // store clicked level
         PlayerPrefs.SetInt("JourneyMode", 1);
+
+        PlayerPrefs.SetInt("ThemeSelected", Random.Range(0, 2));
+
+        SceneManager.LoadScene("MainGame");
     }
 
 }

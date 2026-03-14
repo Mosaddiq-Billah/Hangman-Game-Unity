@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -20,6 +21,8 @@ public class menumanager : MonoBehaviour
 
     [Header("Background Themes")]
     [SerializeField] GameObject[] BackgroundTheme_btns;
+
+    
 
     // Start is called before the first frame update
     void Start()
@@ -94,12 +97,23 @@ public class menumanager : MonoBehaviour
         foreach (GameObject go in BackgroundTheme_btns)
         {
             go.transform.GetChild(0).gameObject.SetActive(false);
+          //  go.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().fontStyle &= ~FontStyles.Underline;
+            go.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().fontStyle = FontStyles.Normal;
+           // go.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().fontStyle = ~FontStyles.Italic;
+           // go.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().fontStyle = ~FontStyles.Bold;
+            //go.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().fontStyle = ~FontStyles.UpperCase;
+            //go.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().fontStyle = ~FontStyles.Strikethrough;
+            //go.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().fontStyle = ~FontStyles.Highlight;
+            //go.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().fontStyle = ~FontStyles.Highlight;
         }
 
         BackgroundTheme_btns[index].gameObject.transform.GetChild(0).gameObject.SetActive(true);
+        BackgroundTheme_btns[index].gameObject.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().fontStyle = FontStyles.Underline;
 
 
         PlayerPrefs.SetInt("ThemeSelected", index);
+
+
 
     }
 

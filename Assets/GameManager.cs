@@ -122,6 +122,11 @@ public class GameManager : MonoBehaviour
     void Start()
     {
 
+        //if (JourneyMode)
+        //{
+        //    PlayerPrefs.SetInt("ThemeSelected", Random.Range(0, 2));
+        //}
+
         if (PlayerPrefs.GetInt("ThemeSelected") == 0)
         {
             SketchBackground.SetActive(true);
@@ -230,6 +235,34 @@ public class GameManager : MonoBehaviour
          }*/
 
         hintButton.onClick.AddListener(UseHint);
+
+
+        //PlayerPrefs for Stats
+
+        if (!PlayerPrefs.HasKey("CorrectGuesses")
+            && !PlayerPrefs.HasKey("Incorrect")
+            && !PlayerPrefs.HasKey("Perfect")
+            && !PlayerPrefs.HasKey("TotalRounds")
+            && !PlayerPrefs.HasKey("UserLevel"))
+        {
+            PlayerPrefs.SetInt("CorrectGuesses", 0);
+            PlayerPrefs.SetInt("Incorrect", 0);
+            PlayerPrefs.SetInt("Perfect", 0);
+            PlayerPrefs.SetInt("TotalRounds", 0);
+
+            PlayerPrefs.SetFloat("level", 0f);
+        }
+
+        else
+        {
+            PlayerPrefs.GetInt("CorrectGuesses");
+            PlayerPrefs.GetInt("Incorrect");
+            PlayerPrefs.GetInt("Perfect");
+            PlayerPrefs.GetInt("TotalRounds");
+
+            PlayerPrefs.GetFloat("level");
+        }
+
     }
 
     public void UseHint()
@@ -776,12 +809,24 @@ public class GameManager : MonoBehaviour
             {
                 //  MoveBotToTop();
                BotFinished();
+
+                PlayerPrefs.SetInt("CorrectGuesses", PlayerPrefs.GetInt("CorrectGuesses") + 1);
+                PlayerPrefs.SetInt("TotalRounds", PlayerPrefs.GetInt("TotalRounds") + 1);
+
+                if (incorrectGuesses == 0)
+                {
+                    PlayerPrefs.SetInt("Perfect", PlayerPrefs.GetInt("Perfect") + 1);
+                }
+
             }
 
             if (incorrectGuesses == HangmanStages.Length || incorrectGuesses == AstronautsStages.Length) //lose
             {
                 
-              Debug.Log("Lose");            
+              Debug.Log("Lose");
+
+                PlayerPrefs.SetInt("Incorrect", PlayerPrefs.GetInt("Incorrect") + 1);
+                PlayerPrefs.SetInt("TotalRounds", PlayerPrefs.GetInt("TotalRounds") + 1);
             }
 
             return;
@@ -822,6 +867,13 @@ public class GameManager : MonoBehaviour
 
             }
 
+            PlayerPrefs.SetInt("CorrectGuesses", PlayerPrefs.GetInt("CorrectGuesses")+1);
+            PlayerPrefs.SetInt("TotalRounds", PlayerPrefs.GetInt("TotalRounds") + 1);
+
+            if (incorrectGuesses == 0)
+            {
+                PlayerPrefs.SetInt("Perfect", PlayerPrefs.GetInt("Perfect") + 1);
+            }
 
             ShowSuccessPanel();
         }
@@ -839,8 +891,11 @@ public class GameManager : MonoBehaviour
                 //  letters[i].color = Color.green;
             }
 
+            PlayerPrefs.SetInt("Incorrect", PlayerPrefs.GetInt("Incorrect") + 1);
+            PlayerPrefs.SetInt("TotalRounds", PlayerPrefs.GetInt("TotalRounds") + 1);
             Debug.Log("Lose");
 
+            
           //  Invoke("InitializeGame", 1f); //wait 3 sec
         }
     }
@@ -869,6 +924,8 @@ public class GameManager : MonoBehaviour
     {
         // SceneManager.LoadScene(0);
         StartCoroutine(FadeAndLoad());
+        
+        PlayerPrefs.Save();
     }
     
     //For fade out animation of the screen
@@ -937,6 +994,7 @@ public class GameManager : MonoBehaviour
     public int targetCoins = 500;
     public float duration = 0.2f; // animation time
 
+    [Header("Success/Lose Panel")]
     //Progress Bar
     [SerializeField] private Image fillImage;
     [SerializeField] private Image fillImage2;
@@ -949,6 +1007,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int level;
     [SerializeField] private TextMeshProUGUI levelText;
     [SerializeField] private TextMeshProUGUI levelText2;
+
+    [SerializeField] Button NextRound_btn;
+    [SerializeField] TextMeshProUGUI NextRoundBtn_text;
+
 
     private Sequence sequence;
 
@@ -963,11 +1025,25 @@ public class GameManager : MonoBehaviour
 
         coinBar.SetActive(false);
 
+        levelText.text = "Level: " + PlayerPrefs.GetFloat("level").ToString();
 
+        NextRoundBtn_text.text = "Next Round";
+        NextRound_btn.onClick.AddListener(StartNewRound);
+
+        if (JourneyMode)
+        {
+            NextRoundBtn_text.text = "New Journey";
+            NextRound_btn.onClick.AddListener(NextJourneyButton);
+        }
 
        // StartCoroutine(CountCoins());
 
         StartCoroutine(DelayedPlayAnimation());
+    }
+
+    void NextJourneyButton()
+    {
+        SceneManager.LoadScene(0);
     }
 
     IEnumerator DelayedPlayAnimation()
@@ -1019,10 +1095,20 @@ public class GameManager : MonoBehaviour
     {
         level++;
 
+        PlayerPrefs.SetFloat("level", PlayerPrefs.GetFloat("level") + level);
+
         fillImage.fillAmount = 0f;
 
         sequence?.Kill(); // kill previous sequence if exists
         sequence = DOTween.Sequence();
+
+        //Need to check whether if the player has lost one match 
+        //then wins the next match so the bar can fill accordingly half
+
+        //if (level % 1 == 0.5)
+        //{
+        //    fillImage.fillAmount = 0.5f;
+        //}
 
         // Fill animation
         sequence.Append(
@@ -1034,10 +1120,12 @@ public class GameManager : MonoBehaviour
             fillImage.transform.DOPunchScale(Vector3.one * bounceStrength, bounceDuration, 8, 0.8f)
         );
 
+        
         // Change level text after fill is complete
         sequence.AppendCallback(() =>
         {
-            levelText.text = "Level " + level.ToString();
+          //  levelText.text = "Level " + level.ToString();
+            levelText.text = "Level " + PlayerPrefs.GetFloat("level").ToString();
         });
 
         // Bounce the level text
@@ -1072,8 +1160,9 @@ public class GameManager : MonoBehaviour
     public void PlayAnimationLosefill()
     {
         // level++;
-
-        levelText2.text = "Level " + level.ToString();
+        PlayerPrefs.SetFloat("level", PlayerPrefs.GetFloat("level") + 0.5f);
+       // levelText2.text = "Level " + level.ToString();
+        levelText2.text = "Level " + PlayerPrefs.GetFloat("level");
 
         fillImage2.fillAmount = 0f;
 
