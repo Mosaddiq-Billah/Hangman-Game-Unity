@@ -128,9 +128,11 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        Debug.Log("Background Music " + PlayerPrefs.GetInt("BGMusic"));
+        Debug.Log("Sound Effects " + PlayerPrefs.GetInt("soundEffects"));
 
-        Debug.Log("Journey mode: " + JourneyMode);
-        Debug.Log("CompetitionMode: " + CompetitionMode);
+        //Debug.Log("Journey mode: " + JourneyMode);
+        //Debug.Log("CompetitionMode: " + CompetitionMode);
 
         //if (JourneyMode)
         //{
@@ -352,14 +354,15 @@ public class GameManager : MonoBehaviour
 
         ParentScreen.transform.GetChild(0).gameObject.SetActive(true);
 
-        if (PlayerPrefs.GetInt("BGMusic") == 1)
+        if (PlayerPrefs.GetInt("soundEffects") == 1)
         {
             ParentScreen.transform.GetChild(0).gameObject.GetComponent<AudioSource>().Play();
         }
 
-        if (PlayerPrefs.GetInt("BGMusic") == 0)
+        if (PlayerPrefs.GetInt("soundEffects") == 0)
         {
             ParentScreen.transform.GetChild(0).gameObject.GetComponent<AudioSource>().enabled = false;
+            ParentScreen.transform.GetChild(0).gameObject.GetComponent<AudioSource>().Stop();
         }
         
 
@@ -409,8 +412,11 @@ public class GameManager : MonoBehaviour
             InitializeGame();
         }
 
-        BackgroundMusic.enabled = true;
-        BackgroundMusic.Play();
+        if (PlayerPrefs.GetInt("BGMusic") == 1)
+        {
+            BackgroundMusic.enabled = true;
+            BackgroundMusic.Play();
+        }
 
     }
 
@@ -558,8 +564,12 @@ public class GameManager : MonoBehaviour
     /// //////////////////////////////////////////////////////////////////////////////
     public void StartNewRound()
     {
-        BackgroundMusic.enabled = true;
-        BackgroundMusic.Play();
+
+        if(PlayerPrefs.GetInt("BGMusic") == 1)
+        {
+            BackgroundMusic.enabled = true;
+            BackgroundMusic.Play();
+        }
 
         if (!CompetitionMode && !JourneyMode)
         {
@@ -610,8 +620,11 @@ public class GameManager : MonoBehaviour
 
     public void RoundRestart()
     {
-        BackgroundMusic.enabled = true;
-        BackgroundMusic.Play();
+        if (PlayerPrefs.GetInt("BGMusic") == 1)
+        {
+            BackgroundMusic.enabled = true;
+            BackgroundMusic.Play();
+        }
 
         for (int i = 0; i < btns.Length; i++)
         {
@@ -874,14 +887,22 @@ public class GameManager : MonoBehaviour
 
         if(letterInWord == false)
         {
-            clickedButton.gameObject.GetComponent<AudioSource>().clip = incorrectSound;
-            clickedButton.gameObject.GetComponent<AudioSource>().Play();
+            if(PlayerPrefs.GetInt("soundEffects") == 1)
+            {
+                clickedButton.gameObject.GetComponent<AudioSource>().clip = incorrectSound;
+                clickedButton.gameObject.GetComponent<AudioSource>().Play();
+            }
+
+            
         }
 
         if (letterInWord == true)
         {
-            clickedButton.gameObject.GetComponent<AudioSource>().clip = correctSound;
-            clickedButton.gameObject.GetComponent<AudioSource>().Play();
+            if (PlayerPrefs.GetInt("soundEffects") == 1)
+            {
+                clickedButton.gameObject.GetComponent<AudioSource>().clip = correctSound;
+                clickedButton.gameObject.GetComponent<AudioSource>().Play();
+            }
         }
 
         CheckOutcome();
@@ -1178,8 +1199,10 @@ public class GameManager : MonoBehaviour
         ParentScreen.SetActive(true);
         SuccessScreen.SetActive(true);
 
-        SuccessScreen.gameObject.GetComponent<AudioSource>().Play();
-
+        if (PlayerPrefs.GetInt("soundEffects") == 1)
+        {
+            SuccessScreen.gameObject.GetComponent<AudioSource>().Play();
+        } 
         // Invoke("StartNewRound", 2f); //wait 6 sec
 
         //Access the Winning Screen Text object

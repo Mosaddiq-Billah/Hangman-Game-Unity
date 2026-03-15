@@ -18,17 +18,45 @@ public class music_manager : MonoBehaviour
     {
         audioSource = GetComponent<AudioSource>();
 
-        if(!PlayerPrefs.HasKey("BGmusic")
+        if(!PlayerPrefs.HasKey("BGMusic")
             || !PlayerPrefs.HasKey("soundEffects"))
         {
-            PlayerPrefs.SetInt("BGMusic", 0);
-            PlayerPrefs.SetInt("soundEffects", 0);
+            PlayerPrefs.SetInt("BGMusic", 1);
+            PlayerPrefs.SetInt("soundEffects", 1);
         }
 
         else
         {
-            PlayerPrefs.GetInt("BGMusic", 0);
-            PlayerPrefs.GetInt("soundEffects", 0);
+            PlayerPrefs.GetInt("BGMusic");
+            PlayerPrefs.GetInt("soundEffects");
+
+        }
+
+        if (PlayerPrefs.GetInt("soundEffects") == 0)
+        {
+            this.gameObject.GetComponent<AudioSource>().enabled = false;
+            SoundEffectsflag = false;
+            menumanager.instance.isTick2 = false;
+        }
+
+        if (PlayerPrefs.GetInt("soundEffects") == 1)
+        {
+            this.gameObject.GetComponent<AudioSource>().enabled = true;
+            SoundEffectsflag = true;
+            menumanager.instance.isTick2 = true;
+        }
+
+        //For background Music
+        if (PlayerPrefs.GetInt("BGMusic") == 1)
+        {
+            BGsoundflag = true;
+            menumanager.instance.isTick = true;
+        }
+
+        if (PlayerPrefs.GetInt("BGMusic") == 0)
+        {
+            BGsoundflag = false;
+            menumanager.instance.isTick = false;
         }
     }
 
@@ -44,8 +72,8 @@ public class music_manager : MonoBehaviour
        // audioSource.PlayOneShot(soundEffects[0]);
     }
 
-    bool BGsoundflag = true;
-    bool SoundEffectsflag = true;
+    static bool BGsoundflag;
+    static bool SoundEffectsflag;
 
     public void ToggleBackgroundSound()
     {
@@ -53,7 +81,19 @@ public class music_manager : MonoBehaviour
 
         menumanager.instance.gameObject.GetComponent<AudioSource>().enabled = BGsoundflag;
 
-        PlayerPrefs.SetInt("BGMusic", BGsoundflag ? 1 : 0);
+        if (BGsoundflag)
+        {
+            PlayerPrefs.SetInt("BGMusic",1);
+            menumanager.instance.gameObject.GetComponent<AudioSource>().Play();
+        }
+
+        // if (!BGsoundflag)
+        else
+        {
+            PlayerPrefs.SetInt("BGMusic", 0);
+        }
+
+      //  PlayerPrefs.SetInt("BGMusic", BGsoundflag ? 1 : 0);
         
 
     }
@@ -63,6 +103,8 @@ public class music_manager : MonoBehaviour
         SoundEffectsflag = !SoundEffectsflag;
 
         GetComponent<AudioSource>().enabled = SoundEffectsflag;
+
+        
 
         PlayerPrefs.SetInt("soundEffects", SoundEffectsflag ? 1 : 0);
     }

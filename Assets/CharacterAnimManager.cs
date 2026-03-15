@@ -135,7 +135,10 @@ public class CharacterAnimManager : MonoBehaviour
             pencil.SetActive(false);
             animator.Play("Fall Animation", 0, 0f);
 
-            GetComponent<AudioSource>().Play();
+            if (PlayerPrefs.GetInt("soundEffects") == 1)
+            {
+                GetComponent<AudioSource>().Play();
+            }
 
             yield return null;
 

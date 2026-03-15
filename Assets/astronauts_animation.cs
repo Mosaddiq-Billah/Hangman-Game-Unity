@@ -83,9 +83,10 @@ public class astronauts_animation : MonoBehaviour
 
         //else
         //{
-
-        astronautsGameobject[index].gameObject.GetComponent<AudioSource>().Play();
-
+        if (PlayerPrefs.GetInt("soundEffects") == 1)
+        {
+            astronautsGameobject[index].gameObject.GetComponent<AudioSource>().Play();
+        }
             StartCoroutine(PlaySequence(index));
         //}
         
@@ -108,8 +109,10 @@ public class astronauts_animation : MonoBehaviour
             GameManager.instance.ParentScreen.SetActive(true);
             GameManager.instance.LoseScreen.SetActive(true);
 
-            GameManager.instance.LoseScreen.gameObject.GetComponent<AudioSource>().Play();
-
+            if (PlayerPrefs.GetInt("soundEffects") == 1)
+            {
+                GameManager.instance.LoseScreen.gameObject.GetComponent<AudioSource>().Play();
+            }
             GameManager.instance.Restart();
 
             yield return null;

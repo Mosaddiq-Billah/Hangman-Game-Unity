@@ -6,6 +6,9 @@ public class onEnable_pencil : MonoBehaviour
 {
     private void OnEnable()
     {
-        GetComponent<AudioSource>().Play();
+        if (PlayerPrefs.GetInt("soundEffects") == 1)
+        {
+            GetComponent<AudioSource>().Play();
+        }
     }
 }

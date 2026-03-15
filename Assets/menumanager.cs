@@ -13,11 +13,12 @@ public class menumanager : MonoBehaviour
 
     [SerializeField] Button PlayButton;
 
-    bool isTick = true;
-    [SerializeField] Sprite tickimg;
-    [SerializeField] Sprite crossimg;
+    public bool isTick; //For BG music
+    public bool isTick2; //For sound effects
+    public Sprite tickimg;
+    public Sprite crossimg;
 
-    bool isTick2 = true;
+    
 
     //For fade out animation of the screen
     [SerializeField] CanvasGroup fadeGroup;
@@ -60,7 +61,19 @@ public class menumanager : MonoBehaviour
         PlayerPrefs.SetInt("JourneyMode", 0);
         PlayerPrefs.SetInt("competition", 2);
 
+        if(PlayerPrefs.GetInt("BGMusic") == 0)
+        {
+            this.gameObject.GetComponent<AudioSource>().enabled = false;
+        }
 
+        if (PlayerPrefs.GetInt("BGMusic") == 1)
+        {
+            this.gameObject.GetComponent<AudioSource>().enabled = true;
+            this.gameObject.GetComponent<AudioSource>().Play();
+        }
+
+        Debug.Log("menu background music " + PlayerPrefs.GetInt("BGMusic"));
+        Debug.Log("menu background sound" + PlayerPrefs.GetInt("soundEffects"));
     }
 
    public void LoadPlayScene()
@@ -86,18 +99,14 @@ public class menumanager : MonoBehaviour
         SceneManager.LoadScene(1);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void ChangeSprite(Button btn)
     {
         Image img = btn.GetComponent<Image>();
 
         isTick = !isTick; // toggle state
         img.sprite = isTick ? tickimg : crossimg;
+
+
     }
 
     public void ChangeEffectSprite(Button btn)

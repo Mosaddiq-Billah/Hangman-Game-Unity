@@ -21845,7 +21845,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -43141,6 +43141,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayButton: {fileID: 354000917}
+  isTick: 1
+  isTick2: 1
   tickimg: {fileID: -1316222748298887494, guid: fba9ec8e5d843b640abb741d63bd8713, type: 3}
   crossimg: {fileID: -6918832537267825041, guid: d21f050db86ea2b44b00bbc5a5523f1a, type: 3}
   fadeGroup: {fileID: 766769976}
@@ -43207,7 +43209,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 464ccaca8d13e6644b24cb21e27b865d, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -49885,6 +49887,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2050091025}
   - component: {fileID: 2050091026}
+  - component: {fileID: 2050091027}
   m_Layer: 5
   m_Name: Buttons
   m_TagString: Untagged
@@ -49905,8 +49908,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1220894177}
-  - {fileID: 238018403}
   - {fileID: 1901229932}
+  - {fileID: 238018403}
   m_Father: {fileID: 544178746}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: -0.0000036854808, y: 0.062641084}
@@ -49940,6 +49943,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 1
   m_ChildScaleHeight: 1
   m_ReverseArrangement: 0
+--- !u!114 &2050091027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2050091024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1914087b1ecf2f4bbce4b27793fd90e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BGSoundButton_GameObject: {fileID: 1207651153}
+  Sound_EffectButton_GameObject: {fileID: 1926723933}
 --- !u!1 &2052529379
 GameObject:
   m_ObjectHideFlags: 0

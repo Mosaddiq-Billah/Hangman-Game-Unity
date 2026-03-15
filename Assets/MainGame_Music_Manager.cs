@@ -7,19 +7,24 @@ public class MainGame_Music_Manager : MonoBehaviour
     
     [SerializeField] AudioSource[] audioSource;
 
+    [SerializeField] AudioSource BGSource;
+
     public void Start()
     {
         //  audioSource = GetComponent<AudioSource>();
 
         if (PlayerPrefs.GetInt("BGMusic") == 0)
         {
-            GetComponent<AudioSource>().enabled = false;
-            GetComponent<AudioSource>().Stop();
+            //GetComponent<AudioSource>().enabled = false;
+            //GetComponent<AudioSource>().Stop();
+            BGSource.enabled = false;
+            BGSource.Stop();
         }
 
         if (PlayerPrefs.GetInt("BGMusic") == 1)
         {
-            GetComponent<AudioSource>().enabled = true;
+          //  GetComponent<AudioSource>().enabled = true;
+            BGSource.enabled = true;
         }
 
        if (PlayerPrefs.GetInt("soundEffects") == 0)
