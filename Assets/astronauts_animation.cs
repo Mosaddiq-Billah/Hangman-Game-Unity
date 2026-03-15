@@ -68,21 +68,24 @@ public class astronauts_animation : MonoBehaviour
 
         anim[index].SetBool("fall", true);
 
-       // astronautsGameobject[index].SetActive(false);
+        // astronautsGameobject[index].SetActive(false);
 
         //Works by allowing to make fall everyone
 
         //Now I have to set the logic that when everyone falls away so the game over must be shown
 
-        
 
-      //  if(index == 6)
-       // {
-       //     StartCoroutine(PlaySequence(index)); // plays when the last astronaut fells
-       // }
+
+        //  if(index == 6)
+        // {
+        //     StartCoroutine(PlaySequence(index)); // plays when the last astronaut fells
+        // }
 
         //else
         //{
+
+        astronautsGameobject[index].gameObject.GetComponent<AudioSource>().Play();
+
             StartCoroutine(PlaySequence(index));
         //}
         
@@ -104,6 +107,8 @@ public class astronauts_animation : MonoBehaviour
 
             GameManager.instance.ParentScreen.SetActive(true);
             GameManager.instance.LoseScreen.SetActive(true);
+
+            GameManager.instance.LoseScreen.gameObject.GetComponent<AudioSource>().Play();
 
             GameManager.instance.Restart();
 

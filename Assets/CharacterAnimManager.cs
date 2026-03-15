@@ -135,6 +135,8 @@ public class CharacterAnimManager : MonoBehaviour
             pencil.SetActive(false);
             animator.Play("Fall Animation", 0, 0f);
 
+            GetComponent<AudioSource>().Play();
+
             yield return null;
 
             float fallLength = animator.GetCurrentAnimatorStateInfo(0).length;
@@ -143,6 +145,8 @@ public class CharacterAnimManager : MonoBehaviour
             // GameManager.instance.InitializeGame();
             GameManager.instance.ParentScreen.SetActive(true);
             GameManager.instance.LoseScreen.SetActive(true);
+
+            GameManager.instance.LoseScreen.gameObject.GetComponent<AudioSource>().Play();
 
            // GameManager.instance.RoundRestart();
             GameManager.instance.Restart();

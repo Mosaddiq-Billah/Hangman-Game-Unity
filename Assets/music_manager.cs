@@ -17,12 +17,30 @@ public class music_manager : MonoBehaviour
     public void Start()
     {
         audioSource = GetComponent<AudioSource>();
+
+        if(!PlayerPrefs.HasKey("BGmusic")
+            || !PlayerPrefs.HasKey("soundEffects"))
+        {
+            PlayerPrefs.SetInt("BGMusic", 0);
+            PlayerPrefs.SetInt("soundEffects", 0);
+        }
+
+        else
+        {
+            PlayerPrefs.GetInt("BGMusic", 0);
+            PlayerPrefs.GetInt("soundEffects", 0);
+        }
     }
 
     public void ButtonSound()
     {
         audioSource.clip = soundEffects[0];
-        audioSource.Play();
+
+        if (audioSource.enabled)
+        {
+            audioSource.Play();
+        }
+        
        // audioSource.PlayOneShot(soundEffects[0]);
     }
 
@@ -34,6 +52,10 @@ public class music_manager : MonoBehaviour
         BGsoundflag = !BGsoundflag;
 
         menumanager.instance.gameObject.GetComponent<AudioSource>().enabled = BGsoundflag;
+
+        PlayerPrefs.SetInt("BGMusic", BGsoundflag ? 1 : 0);
+        
+
     }
 
     public void ToggleSoundEffects()
@@ -41,5 +63,7 @@ public class music_manager : MonoBehaviour
         SoundEffectsflag = !SoundEffectsflag;
 
         GetComponent<AudioSource>().enabled = SoundEffectsflag;
+
+        PlayerPrefs.SetInt("soundEffects", SoundEffectsflag ? 1 : 0);
     }
 }

@@ -21819,8 +21819,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soundEffects:
   - {fileID: 8300000, guid: 740e66bea8639f8479383576f88ca9d4, type: 3}
-  - {fileID: 8300000, guid: c88e711231d22c54e8274a4ec1287d94, type: 3}
-  - {fileID: 8300000, guid: a43f6414345c60a41ba6a51d02c528a6, type: 3}
 --- !u!4 &751147875
 Transform:
   m_ObjectHideFlags: 0
@@ -47023,7 +47021,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1791577742}
         m_TargetAssemblyTypeName: menumanager, Assembly-CSharp
-        m_MethodName: ChangeSprite
+        m_MethodName: ChangeEffectSprite
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 1926723935}

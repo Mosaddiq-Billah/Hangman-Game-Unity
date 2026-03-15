@@ -17,6 +17,7 @@ public class menumanager : MonoBehaviour
     [SerializeField] Sprite tickimg;
     [SerializeField] Sprite crossimg;
 
+    bool isTick2 = true;
 
     //For fade out animation of the screen
     [SerializeField] CanvasGroup fadeGroup;
@@ -99,6 +100,13 @@ public class menumanager : MonoBehaviour
         img.sprite = isTick ? tickimg : crossimg;
     }
 
+    public void ChangeEffectSprite(Button btn)
+    {
+        Image img = btn.GetComponent<Image>();
+
+        isTick2 = !isTick2; // toggle state
+        img.sprite = isTick2 ? tickimg : crossimg;
+    }
 
     //Competition Mode button
 

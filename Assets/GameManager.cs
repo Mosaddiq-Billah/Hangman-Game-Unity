@@ -116,6 +116,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject SketchBackground;
     [SerializeField] GameObject AstronautBackground;
 
+
+    [Header("MusicManager")]
+    [SerializeField] AudioSource BackgroundMusic;
     private void Awake()
     {
         instance = this;
@@ -349,6 +352,17 @@ public class GameManager : MonoBehaviour
 
         ParentScreen.transform.GetChild(0).gameObject.SetActive(true);
 
+        if (PlayerPrefs.GetInt("BGMusic") == 1)
+        {
+            ParentScreen.transform.GetChild(0).gameObject.GetComponent<AudioSource>().Play();
+        }
+
+        if (PlayerPrefs.GetInt("BGMusic") == 0)
+        {
+            ParentScreen.transform.GetChild(0).gameObject.GetComponent<AudioSource>().enabled = false;
+        }
+        
+
        // BeginScreen.SetActive(true);
 
 
@@ -394,6 +408,9 @@ public class GameManager : MonoBehaviour
         {
             InitializeGame();
         }
+
+        BackgroundMusic.enabled = true;
+        BackgroundMusic.Play();
 
     }
 
@@ -541,6 +558,9 @@ public class GameManager : MonoBehaviour
     /// //////////////////////////////////////////////////////////////////////////////
     public void StartNewRound()
     {
+        BackgroundMusic.enabled = true;
+        BackgroundMusic.Play();
+
         if (!CompetitionMode && !JourneyMode)
         {
             SuccessScorePanel.SetActive(false);
@@ -580,6 +600,9 @@ public class GameManager : MonoBehaviour
 
     public void ShowRoundLostPanel()
     {
+      //  BackgroundMusic.enabled = false;
+      //  BackgroundMusic.Stop();
+
         LoseScorePanel.SetActive(true);
 
         StartCoroutine(DelayedPlayAnimation2());
@@ -587,6 +610,8 @@ public class GameManager : MonoBehaviour
 
     public void RoundRestart()
     {
+        BackgroundMusic.enabled = true;
+        BackgroundMusic.Play();
 
         for (int i = 0; i < btns.Length; i++)
         {
@@ -749,6 +774,10 @@ public class GameManager : MonoBehaviour
         return ""; // fallback if category not found
     }
 
+    [Header("Keyboard Button Sound Effects")]
+    public AudioClip correctSound;
+    public AudioClip incorrectSound;
+
     public void CheckLetter(string inputLetter, Button clickedButton)
     {
         bool letterInWord = false;
@@ -842,6 +871,19 @@ public class GameManager : MonoBehaviour
          
 
         }
+
+        if(letterInWord == false)
+        {
+            clickedButton.gameObject.GetComponent<AudioSource>().clip = incorrectSound;
+            clickedButton.gameObject.GetComponent<AudioSource>().Play();
+        }
+
+        if (letterInWord == true)
+        {
+            clickedButton.gameObject.GetComponent<AudioSource>().clip = correctSound;
+            clickedButton.gameObject.GetComponent<AudioSource>().Play();
+        }
+
         CheckOutcome();
 
        // CharacterAnimManager.Instance.StartAnimation();
@@ -1135,6 +1177,8 @@ public class GameManager : MonoBehaviour
     {
         ParentScreen.SetActive(true);
         SuccessScreen.SetActive(true);
+
+        SuccessScreen.gameObject.GetComponent<AudioSource>().Play();
 
         // Invoke("StartNewRound", 2f); //wait 6 sec
 
