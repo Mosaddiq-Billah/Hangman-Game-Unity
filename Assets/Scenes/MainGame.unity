@@ -1413,7 +1413,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &82875314
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2462,7 +2462,7 @@ MonoBehaviour:
   m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 1
-  m_FillAmount: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 1
   m_UseSpriteMesh: 0
@@ -2872,7 +2872,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0.005, y: -80.83969}
+  m_AnchoredPosition: {x: 0.005004883, y: -80.83969}
   m_SizeDelta: {x: 0.01, y: -170.48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &187728757
@@ -3624,7 +3624,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 227.585, y: -25.627499}
+  m_AnchoredPosition: {x: 227.585, y: -25.627495}
   m_SizeDelta: {x: 345.17, y: 91.255}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &228124366
@@ -11023,7 +11023,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 514.35944, y: -25.627499}
+  m_AnchoredPosition: {x: 514.35944, y: -25.627495}
   m_SizeDelta: {x: 228.38, y: 91.255}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &721155901
@@ -11220,7 +11220,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &733382905
 RectTransform:
   m_ObjectHideFlags: 0
@@ -12923,7 +12923,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 584.48, y: -212.325}
+  m_AnchoredPosition: {x: 584.48, y: -212.32501}
   m_SizeDelta: {x: 231.3, y: 84.65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &843428557
@@ -14185,7 +14185,7 @@ MonoBehaviour:
   m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 1
-  m_FillAmount: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 1
   m_UseSpriteMesh: 0
@@ -14906,7 +14906,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &942356628
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22620,7 +22620,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1175699715
 RectTransform:
   m_ObjectHideFlags: 0
@@ -23319,7 +23319,7 @@ MonoBehaviour:
   m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 1
-  m_FillAmount: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 1
   m_UseSpriteMesh: 0
@@ -25953,7 +25953,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0.005, y: 80.23999}
+  m_AnchoredPosition: {x: 0.005004883, y: 80.23999}
   m_SizeDelta: {x: 0.01, y: -170.48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1382481527
@@ -26228,7 +26228,7 @@ MonoBehaviour:
   m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 1
-  m_FillAmount: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 1
   m_UseSpriteMesh: 0
@@ -26646,7 +26646,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 178.395, y: -101.354996}
+  m_AnchoredPosition: {x: 178.395, y: -101.355}
   m_SizeDelta: {x: 262.79, y: 104.71}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1445631428
@@ -28290,7 +28290,7 @@ MonoBehaviour:
   m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 0
-  m_FillAmount: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
@@ -28766,7 +28766,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 514.35944, y: -25.627499}
+  m_AnchoredPosition: {x: 514.35944, y: -25.627495}
   m_SizeDelta: {x: 228.38, y: 91.255}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1570988857
@@ -29332,7 +29332,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 413.855, y: -101.354996}
+  m_AnchoredPosition: {x: 413.855, y: -101.355}
   m_SizeDelta: {x: 128.13, y: 104.71}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1594728836
@@ -30328,7 +30328,7 @@ MonoBehaviour:
   m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 0
-  m_FillAmount: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 1
   m_UseSpriteMesh: 0
@@ -31002,7 +31002,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0.005, y: -241.9194}
+  m_AnchoredPosition: {x: 0.005004883, y: -241.9194}
   m_SizeDelta: {x: 0.01, y: -170.48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1754896950
@@ -31104,7 +31104,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 227.585, y: -25.627499}
+  m_AnchoredPosition: {x: 227.585, y: -25.627495}
   m_SizeDelta: {x: 345.17, y: 91.255}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1756001544
@@ -31752,7 +31752,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 26.17, y: 0}
+  m_AnchoredPosition: {x: 26.169983, y: 0}
   m_SizeDelta: {x: 476.32, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1795484393
@@ -34075,7 +34075,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0.005, y: 80.23999}
+  m_AnchoredPosition: {x: 0.005004883, y: 80.23999}
   m_SizeDelta: {x: 0.01, y: -170.48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1925643531
@@ -34347,7 +34347,7 @@ MonoBehaviour:
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
-  m_FillAmount: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 3
   m_UseSpriteMesh: 0
@@ -37731,7 +37731,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0.005, y: -185.39453}
+  m_AnchoredPosition: {x: 0.005004883, y: -185.39453}
   m_SizeDelta: {x: 0.01, y: -170.48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2097981894
