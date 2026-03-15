@@ -885,7 +885,13 @@ PlayerSettings:
   XboxOneOverrideIdentityName: 
   XboxOneOverrideIdentityPublisher: 
   vrEditorSettings: {}
-  cloudServicesEnabled: {}
+  cloudServicesEnabled:
+    Build: 0
+    Game Performance: 0
+    Legacy Analytics: 0
+    Purchasing: 0
+    UDP: 0
+    Unity Ads: 0
   luminIcon:
     m_Name: 
     m_ModelFolderPath: 
@@ -905,10 +911,10 @@ PlayerSettings:
   apiCompatibilityLevel: 6
   activeInputHandler: 0
   windowsGamepadBackendHint: 0
-  cloudProjectId: 5678e8b0-e982-4038-b2c4-759991e6444a
+  cloudProjectId: b5e0fa51-d5f7-4b0a-b346-170cd684f1f9
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: My project 2026-02-22_23-03-52
+  projectName: My project (2)
   organizationId: mosaddiqbillah
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
