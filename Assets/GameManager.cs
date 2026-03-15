@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] GameObject wordContainer;
     [SerializeField] GameObject keyboardContainer;
+    public GameObject keyboard_lastBTNS;
     [SerializeField] GameObject letterContainer;
     [SerializeField] public GameObject[] HangmanStages;
 
@@ -478,12 +479,22 @@ public class GameManager : MonoBehaviour
             temp.onClick.AddListener(() => CheckLetter(letter.ToString(), temp));
         }
 
+        keyboard_lastBTNS.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
+        //   keyboard_lastBTNS.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = true;
+
+        Invoke("ResetLastTwobtns", 0.3f);
+
     }
 
-    //WHEN THE ROUND RESTARTS, THE TEXT COLOR OF THE BUTTON IS STILL WHITE, TRY TO RESET THE COLOR OF THE BUTTON TEXT
+    void ResetLastTwobtns()
+    {
+        keyboard_lastBTNS.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = true;
+    }
 
     public void InitializeGame()
     {
+       // keyboard_lastBTNS.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = true;
+
         //if (PlayerPrefs.GetInt("competition") == 0 || PlayerPrefs.GetInt("JourneyMode") == 1)
         //{
         //    JourneyMode = true;
@@ -1144,6 +1155,28 @@ public class GameManager : MonoBehaviour
         ParentPanel.SetActive(false);
         ParentPanel.transform.GetChild(1).gameObject.SetActive(false);
     }
+
+    //Increment hints from Ad reward
+
+    public void IncreaseHints()
+    {
+        remaininghints += 3;
+        UpdateHintUI();
+
+        ParentPanel.SetActive(false);
+        ParentPanel.transform.GetChild(1).gameObject.SetActive(false);
+    }
+
+    public void IncreaseCoins()
+    {
+        coinsValue += 1000;
+        PlayerPrefs.SetInt("coins", PlayerPrefs.GetInt("coins") + 1000);
+
+        ParentPanel.SetActive(false);
+        ParentPanel.transform.GetChild(0).gameObject.SetActive(false);
+
+        coinsText.text = coinsValue.ToString();
+    }
     
     public void LoadMenu()
     {
@@ -1186,6 +1219,16 @@ public class GameManager : MonoBehaviour
 
         PlayerPrefs.SetInt("coins", PlayerPrefs.GetInt("coins") - HealthCost);
 
+        healthremaining += 3;
+        UpdateHealthUI();
+        ParentPanel.SetActive(false);
+        ParentPanel.transform.GetChild(2).gameObject.SetActive(false);
+
+        RoundRestart();
+    }
+
+    public void IncreaseHealth()
+    {
         healthremaining += 3;
         UpdateHealthUI();
         ParentPanel.SetActive(false);

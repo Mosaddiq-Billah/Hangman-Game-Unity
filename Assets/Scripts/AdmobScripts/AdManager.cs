@@ -200,11 +200,21 @@ public class AdManager : MonoBehaviour
 
 
 
-
-
-    // Update is called once per frame
-    void Update()
+    public void RewardHint()
     {
+        GameManager.instance.IncreaseHints();
+        ShowRewardedAd();
+    }
 
+    public void RewardCoins()
+    {
+        GameManager.instance.IncreaseCoins();
+        ShowRewardedAd();
+    }
+
+    public void RewardHealth()
+    {
+        GameManager.instance.IncreaseHealth();
+        ShowRewardedAd();
     }
 }
