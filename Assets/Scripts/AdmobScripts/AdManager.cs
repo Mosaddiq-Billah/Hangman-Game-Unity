@@ -203,18 +203,44 @@ public class AdManager : MonoBehaviour
     public void RewardHint()
     {
         GameManager.instance.IncreaseHints();
-        ShowRewardedAd();
+
+        if (rewardedAd != null)
+        {
+            ShowRewardedAd();
+        }
+
+        else
+        {
+            InterstitialAdExample.Instance.ShowAd();
+        }
+        
     }
 
     public void RewardCoins()
     {
         GameManager.instance.IncreaseCoins();
-        ShowRewardedAd();
+        if (rewardedAd != null)
+        {
+            ShowRewardedAd();
+        }
+
+        else
+        {
+            InterstitialAdExample.Instance.ShowAd();
+        }
     }
 
     public void RewardHealth()
     {
         GameManager.instance.IncreaseHealth();
-        ShowRewardedAd();
+        if (rewardedAd != null)
+        {
+            ShowRewardedAd();
+        }
+
+        else
+        {
+            InterstitialAdExample.Instance.ShowAd();
+        }
     }
 }

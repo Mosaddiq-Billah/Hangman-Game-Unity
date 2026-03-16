@@ -7,8 +7,12 @@ public class InterstitialAdExample : MonoBehaviour, IUnityAdsLoadListener, IUnit
     [SerializeField] string _iOSAdUnitId = "Interstitial_iOS";
     string _adUnitId;
 
+    public static InterstitialAdExample Instance { get; private set; }
+
     void Awake()
     {
+        Instance = this;
+
         // Get the Ad Unit ID for the current platform:
         _adUnitId = (Application.platform == RuntimePlatform.IPhonePlayer)
         ? _iOSAdUnitId

@@ -2,59 +2,59 @@
     "categories": [
         {
             "name": "Tech",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "kompyuta", "simu", "intaneti", "programu", "teknolojia", "skrini", "kibodi", "mausa", "printa", "laptop", "tablet", "wifi", "aplikesheni", "softweya", "hardweya", "roboti", "drone", "serva", "wingu", "data", "kamera", "video", "saundi", "spika", "hedifoni", "batri", "chaja", "usb", "neti", "browser", "injini", "kompyuta", "televisheni", "redio", "satelaiti", "GPS", "smartfoni", "app", "kode", "algoriti", "blokchain", "kripto", "virusi", "antivirus", "firewall", "cloud", "server", "database", "website", "blogi", "email", "sms", "call", "video", "virtual", "reality", "augmented", "artificial", "intelligence", "machine", "learning", "neural", "network", "processor", "memory", "storage", "harddisk", "ssd", "ram", "cpu", "gpu", "monitor", "keyboard", "mouse", "printer", "scanner", "projector", "speaker", "microphone", "camera", "webcam", "router", "modem", "switch", "cable", "wireless", "bluetooth", "infrared", "laser", "quantum", "computing" ]
         },
         {
             "name": "Animals",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "simba", "tembo", "chui", "twiga", "pundamilia", "kiboko", "swala", "tumbili", "nyoka", "samaki", "kifaru", "nyati", "punda", "mbuzi", "ngombe", "kuku", "bata", "ndege", "kondoo", "mbwa", "paka", "panya", "nguruwe", "farasi", "sungura", "kifaru", "nyati", "swala", "tumbili", "pundamilia", "kiboko", "twiga", "chui", "simba", "tembo", "nyoka", "samaki", "ndege", "kondoo", "mbuzi", "ngombe", "kuku", "bata", "mbwa", "paka", "panya", "nguruwe", "farasi", "sungura", "kiboko", "nyati", "swala", "tumbili", "pundamilia", "kifaru", "twiga", "chui", "simba", "tembo", "nyoka", "samaki", "ndege", "kondoo", "mbuzi", "ngombe", "kuku", "bata", "mbwa", "paka", "panya", "nguruwe", "farasi", "sungura", "kiboko", "nyati", "swala", "tumbili", "pundamilia", "kifaru", "twiga", "chui", "simba", "tembo", "nyoka", "samaki", "ndege", "kondoo", "mbuzi", "ngombe", "kuku", "bata", "mbwa", "paka", "panya", "nguruwe", "farasi", "sungura", "kiboko", "nyati", "swala", "tumbili" ]
         },
         {
             "name": "Cars",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "gari", "motokaa", "basi", "pikipiki", "lori", "treni", "ndege", "baisikeli", "teksi", "ambulansi", "gari la polisi", "gari la moto", "lori la mizigo", "basi la abiria", "pikipiki", "scooter", "trakta", "bulldozer", "jeep", "safari", "pickup", "van", "minibasi", "matatu", "dereva", "breki", "injini", "magurudumu", "stiya", "kiti", "dirisha", "mlango", "boneti", "buti", "petroli", "dizeli", "betri", "radiata", "tairi", "wiper", "lampu", "tochi", "honi", "mizigo", "abiria", "kiti cha nyuma", "kiti cha mbele", "stiya", "geari", "clutch", "accelerator", "brake", "mirror", "headlight", "taillight", "indicator", "dashboard", "speedometer", "fuel", "tank", "radiator", "engine", "motor", "wheel", "tire", "seat", "door", "window", "hood", "trunk", "petrol", "diesel", "battery", "horn", "wiper", "mirror", "lamp", "light", "signal", "dashboard", "speed", "meter", "fuel", "tank" ]
         },
         {
             "name": "Fruits",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "ndizi", "chungwa", "embe", "tofaa", "nanasi", "papai", "pera", "parachichi", "limau", "zabibu", "tende", "nazi", "fenesi", "tikitimaji", "tomoko", "stafeli", "zambarau", "tufaha", "aprikoti", "cheri", "forosadi", "ubuyu", "mpafu", "tini", "tende", "kwakwa", "ukwaju", "balungi", "danzi", "tunguja", "mgogwe", "pilipili", "matomoko", "topetope", "stafeli", "zeituni", "boga", "nyanya", "kiazi", "kabichi", "uyoga", "tango", "birinjana", "bamia", "sukumawiki", "karoti", "vitunguu", "viazi", "mboga", "matunda", "ndimu", "chenza", "machungwa", "maembe", "malimau", "mananasi", "mapapai", "mapera", "mizabibu", "matofaa", "matikitimaji", "machenza", "zambarau", "nazi", "makuyu", "nyanya", "peya", "boga", "tende", "muwa", "fenesi", "matunda" ]
         },
         {
             "name": "Countries",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "kenya", "tanzania", "uganda", "marekani", "uingereza", "ufaransa", "ujerumani", "uchina", "urusi", "ujapani", "india", "brazil", "australia", "kanada", "afrika kusini", "botswana", "burundi", "misri", "msumbiji", "nigeria", "poland", "rwanda", "senegal", "somalia", "ghana", "mali", "uhispania", "uturuki", "uholanzi", "ubelgiji", "uhabeshi", "uswisi", "uyahudi", "uyorodani", "ugiriki", "ureno", "uitali", "uargentina", "umexico", "uchile", "ukolombia", "uperu", "uvenezuela", "ukuba", "uhaiti", "ujamaika", "utrinidad", "ubolivia", "uecuador", "uparaguay", "uuruguay", "uthailand", "uvietnam", "ukambodia", "ulaos", "umyanmar", "upilipino", "uindonesia", "umalaysia", "usingapore", "upakistan", "ubangladesh", "usri lanka", "unepal", "uafghanistan", "uiraq", "uiran", "usaudi", "uomani", "uuae", "uqatar", "ubahrain", "ukuwait", "uisrael" ]
         },
         {
             "name": "Sports",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "mpira", "soka", "raga", "tenisi", "kuogelea", "mbio", "voliboli", "mpira wa mikono", "basketball", "kandanda", "densi", "kukimbia", "kuruka", "kushinda", "kushindwa", "timu", "kochi", "refa", "gol", "kifungo", "stadi", "uwanja", "michezo", "olimpiki", "mashindano", "mbio za magari", "mbio za baisikeli", "kuogelea", "tenisi meza", "badminton", "kriketi", "baseball", "hoki", "gofu", "skateboarding", "surfing", "karate", "judo", "boksi", "wrestling", "weightlifting", "gymnastics", "athletics", "marathon", "sprint", "long jump", "high jump", "pole vault", "shot put", "discus", "javelin", "football", "soccer", "rugby", "tennis", "swimming", "running", "volleyball", "handball", "basketball" ]
         },
         {
             "name": "Food",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "wali", "ugali", "chapati", "ndizi", "nyama", "samaki", "mboga", "chai", "kahawa", "maziwa", "yai", "mkate", "sukari", "chumvi", "mafuta", "vitunguu", "nyanya", "karoti", "kabichi", "sukumawiki", "viazi", "kiazi", "kuku", "kondoo", "mbuzi", "ngombe", "nguruwe", "samaki", "bata", "mayai", "uji", "pombe", "bia", "soda", "majivu", "maji", "maziwa", "siagi", "mkate", "chapati", "ugali", "wali", "nyama ya ngombe", "nyama ya mbuzi", "nyama ya kondoo", "nyama ya kuku", "nyama ya nguruwe", "samaki", "mboga", "matunda", "chai", "kahawa", "maziwa", "yai", "mkate", "sukari", "chumvi", "mafuta", "vitunguu", "nyanya", "karoti", "kabichi", "sukumawiki", "viazi", "kiazi", "kuku", "kondoo", "mbuzi", "ngombe", "nguruwe", "samaki", "bata" ]
         },
         {
             "name": "Personalities",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "mkarimu", "mwema", "mwovu", "mjanja", "mwerevu", "mkali", "mpole", "mwenye furaha", "mwenye huzuni", "mwenye hasira", "mwenye upendo", "mwenye amani", "mkunga", "kipofu", "kibogoyo", "mjamzito", "chongo", "kiguru", "kibyongo", "kiziwi", "bubu", "mwizi", "jambazi", "dobi", "hakimu", "jaji", "kadhi", "wakili", "mwanasheria", "daktari", "mwalimu", "mhandisi", "mkulima", "mvuvi", "mpishi", "seremala", "mwanajeshi", "profesa", "mhasibu", "mfanyabiashara", "mwanafunzi", "mzee", "bibi", "bwana", "mama", "baba", "dada", "kaka", "mtoto", "mvulana", "msichana" ]
         },
         {
             "name": "Professions",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "daktari", "mwalimu", "mhandisi", "mkulima", "mvuvi", "mpishi", "seremala", "mwanajeshi", "profesa", "mhasibu", "mfanyabiashara", "mwanasheria", "hakimu", "jaji", "kadhi", "wakili", "mwanafunzi", "mzee", "bibi", "bwana", "mama", "baba", "dada", "kaka", "mtoto", "mvulana", "msichana", "mkunga", "kipofu", "kibogoyo", "mjamzito", "chongo", "kiguru", "kibyongo", "kiziwi", "bubu", "mwizi", "jambazi", "dobi", "meneja", "ajenti", "mfanyikazi", "walinzi", "mwenyeji", "polisi", "dereva", "rubani", "msusi", "mhasibu", "mwanabiashara" ]
         },
         {
             "name": "Body Parts",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "kichwa", "uso", "jicho", "sikio", "pua", "mdomo", "ulimi", "meno", "shingo", "mkono", "kiwiko", "mkono", "kidole", "mgongo", "kiuno", "mguu", "goti", "mguu", "wayo", "kidole cha mguu", "moyo", "ini", "figo", "tumbo", "damu", "ngozi", "nywele", "kidevu", "paji", "kichwa", "uso", "jicho", "sikio", "pua", "mdomo", "ulimi", "meno", "shingo", "mkono", "kiwiko", "mkono", "kidole", "mgongo", "kiuno", "mguu", "goti", "mguu", "wayo", "kidole cha mguu", "moyo", "ini", "figo", "tumbo", "damu", "ngozi", "nywele", "kidevu", "paji" ]
         },
         {
             "name": "Holidays",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "krismasi", "idi", "pasaka", "mwaka mpya", "siku ya uhuru", "siku ya wafanyakazi", "siku ya wanawake", "siku ya watoto", "siku ya mashujaa", "ramadhani", "eid", "diwali", "hanukkah", "thanksgiving", "valentines", "halloween", "christmas", "new year", "independence", "labour day", "women day", "children day", "heroes day", "ramadan", "eid ul fitr", "eid ul adha", "siku ya kuzaliwa", "siku ya harusi", "siku ya kifo", "siku ya mazishi" ]
         },
         {
             "name": "Books",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "kitabu", "fasihi", "riwaya", "ushairi", "tamthilia", "biblia", "korani", "gazeti", "jarida", "maktaba", "mwandishi", "msomaji", "kurasa", "kifungu", "hadithi", "novel", "poetry", "drama", "bible", "quran", "newspaper", "magazine", "library", "author", "reader", "page", "chapter", "story", "riwaya", "ushairi", "tamthilia", "biblia", "korani", "gazeti", "jarida", "maktaba", "mwandishi", "msomaji", "kurasa", "kifungu", "hadithi", "novel", "poetry", "drama", "bible", "quran" ]
         },
         {
             "name": "Movies Genre",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "vichekesho", "drama", "vitendo", "mapenzi", "sayansi", "kutisha", "kioo", "filamu", "sinema", "comedy", "drama", "action", "romance", "sci-fi", "horror", "documentary", "animation", "thriller", "musical", "western", "war", "fantasy", "mystery", "biography", "history", "vichekesho", "drama", "vitendo", "mapenzi", "sayansi", "kutisha", "kioo", "filamu", "sinema", "comedy", "drama", "action", "romance", "sci-fi", "horror" ]
         },
         {
             "name": "Abstract",
-            "words": [ "SA", "SAA", "SAAA", "SAAAA" ]
+            "words": [ "upendo", "amani", "furaha", "huzuni", "hasira", "maisha", "kifo", "wakati", "nafasi", "nafsia", "akili", "moyo", "roho", "imani", "matumaini", "hofu", "shukrani", "furaha", "huzuni", "hasira", "upendo", "amani", "maisha", "kifo", "wakati", "nafasi", "akili", "moyo", "roho", "imani", "matumaini", "hofu", "shukrani", "furaha", "huzuni", "hasira", "upendo", "amani", "maisha", "kifo", "wakati", "nafasi", "akili", "moyo", "roho", "imani", "matumaini", "hofu", "shukrani", "furaha", "huzuni", "hasira", "upendo", "amani", "maisha", "kifo", "wakati", "nafasi", "akili", "moyo", "roho", "imani", "matumaini", "hofu", "shukrani" ]
         }
     ]
 }
