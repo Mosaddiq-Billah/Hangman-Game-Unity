@@ -4403,9 +4403,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1749636879}
-        m_TargetAssemblyTypeName: AdManager, Assembly-CSharp
-        m_MethodName: RewardCoins
+      - m_Target: {fileID: 1048717808}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: IncreaseCoins
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -25314,9 +25314,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1749636879}
-        m_TargetAssemblyTypeName: AdManager, Assembly-CSharp
-        m_MethodName: RewardHint
+      - m_Target: {fileID: 1048717808}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: IncreaseHints
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -27510,9 +27510,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1749636879}
-        m_TargetAssemblyTypeName: AdManager, Assembly-CSharp
-        m_MethodName: RewardHealth
+      - m_Target: {fileID: 1048717808}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: IncreaseHealth
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

@@ -1,4 +1,5 @@
 ﻿using DG.Tweening;
+using GoogleMobileAds.Api;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro; // for TMP_Text
@@ -1160,6 +1161,17 @@ public class GameManager : MonoBehaviour
 
     public void IncreaseHints()
     {
+
+        if (AdManager.Instance.rewardedAd != null)
+        {
+            AdManager.Instance.ShowRewardedAd();
+        }
+
+        else
+        {
+            InterstitialAdExample.Instance.ShowAd();
+        }
+
         remaininghints += 3;
         UpdateHintUI();
 
@@ -1169,6 +1181,18 @@ public class GameManager : MonoBehaviour
 
     public void IncreaseCoins()
     {
+
+        if (AdManager.Instance.rewardedAd != null)
+        {
+            AdManager.Instance.ShowRewardedAd();
+        }
+
+        else
+        {
+            InterstitialAdExample.Instance.ShowAd();
+        }
+
+
         coinsValue += 1000;
         PlayerPrefs.SetInt("coins", PlayerPrefs.GetInt("coins") + 1000);
 
@@ -1229,6 +1253,16 @@ public class GameManager : MonoBehaviour
 
     public void IncreaseHealth()
     {
+        if (AdManager.Instance.rewardedAd != null)
+        {
+            AdManager.Instance.ShowRewardedAd();
+        }
+
+        else
+        {
+            InterstitialAdExample.Instance.ShowAd();
+        }
+
         healthremaining += 3;
         UpdateHealthUI();
         ParentPanel.SetActive(false);

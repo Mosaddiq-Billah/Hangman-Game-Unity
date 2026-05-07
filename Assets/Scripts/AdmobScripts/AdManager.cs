@@ -1,6 +1,8 @@
-using System;
+﻿using System;
 using System.IO;
 using GoogleMobileAds.Api;
+using GoogleMobileAds.Common;
+
 //using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.UI;
@@ -33,7 +35,7 @@ public class AdManager : MonoBehaviour
 
     private BannerView bannerView;
     private InterstitialAd interstitialAd;
-    private RewardedAd rewardedAd;
+    public RewardedAd rewardedAd;
     private NativeOverlayAd nativeOverlayAd;
 
 
@@ -52,83 +54,233 @@ public class AdManager : MonoBehaviour
 
     }
 
-
     void Start()
     {
-        // Initialize the google mobile ads SDK
+        // REMOVE these two lines:
+        // MobileAds.RaiseAdEventsOnUnityMainThread = true;
+        // MobileAdsEventExecutor.ExecuteInUpdate();
+
+        // Initialize the Google Mobile Ads SDK
         MobileAds.Initialize(initStatus =>
         {
-            Debug.Log("Admob SDK Initilized");
-            //Load ads after initialization
-            LoadBannerAd();
-            LoadInterstitialAd();
-            LoadRewardedAd();
-
+            // Wrap everything that touches Unity in ExecuteInUpdate
+            MobileAdsEventExecutor.ExecuteInUpdate(() =>
+            {
+                Debug.Log("Admob SDK Initialized");
+                // Load ads after initialization
+                LoadBannerAd();
+                LoadInterstitialAd();
+                LoadRewardedAd();
+            });
         });
     }
 
     private void LoadBannerAd()
     {
-        // Create a banner view at the bottom of the screen
         bannerView = new BannerView(bannerAdUnitId, AdSize.Banner, AdPosition.Bottom);
-
-        // Create an empty ad request
         AdRequest request = new AdRequest();
 
-        // Register event handlers for the banner ad
         bannerView.OnBannerAdLoaded += () =>
         {
-            Debug.Log("Banner ad loaded.");
+            MobileAdsEventExecutor.ExecuteInUpdate(() =>
+            {
+                Debug.Log("Banner ad loaded.");
+            });
         };
 
         bannerView.OnBannerAdLoadFailed += (LoadAdError error) =>
         {
-            Debug.Log("Banner ad failed to load: " + error.GetMessage());
+            MobileAdsEventExecutor.ExecuteInUpdate(() =>
+            {
+                Debug.Log("Banner ad failed to load: " + error.GetMessage());
+            });
         };
 
-        // Load the banner ad
         bannerView.LoadAd(request);
-
-
     }
 
     private void LoadInterstitialAd()
     {
-
-        // Clean up any existing interstitial ad
         if (interstitialAd != null)
         {
             interstitialAd.Destroy();
             interstitialAd = null;
         }
 
-        // Load a new interstitial ad
-        InterstitialAd.Load(interestitialAdUnitId, new AdRequest(), (InterstitialAd ad, LoadAdError error) => {
-
+        InterstitialAd.Load(interestitialAdUnitId, new AdRequest(), (InterstitialAd ad, LoadAdError error) =>
+        {
             if (error != null || ad == null)
             {
-                Debug.LogError("Interstitial ad failed to load: " + error?.GetMessage());
+                MobileAdsEventExecutor.ExecuteInUpdate(() =>
+                {
+                    Debug.LogError("Interstitial ad failed to load: " + error?.GetMessage());
+                });
                 return;
             }
-            ;
 
             interstitialAd = ad;
-            Debug.Log("Interstitial ad loaded");
+            MobileAdsEventExecutor.ExecuteInUpdate(() =>
+            {
+                Debug.Log("Interstitial ad loaded");
+            });
 
-            // Register ad events
+            // Register ad events (wrap these too)
             interstitialAd.OnAdFullScreenContentClosed += () =>
             {
-                Debug.Log("Interstitial ad closed");
-                LoadInterstitialAd(); // Preload the next ad
+                MobileAdsEventExecutor.ExecuteInUpdate(() =>
+                {
+                    Debug.Log("Interstitial ad closed");
+                    LoadInterstitialAd(); // Preload next
+                });
             };
 
             interstitialAd.OnAdFullScreenContentFailed += (error) =>
             {
-                Debug.Log("Interstitial ad failed to show: " + error.GetMessage());
+                MobileAdsEventExecutor.ExecuteInUpdate(() =>
+                {
+                    Debug.Log("Interstitial ad failed to show: " + error.GetMessage());
+                });
             };
         });
-
     }
+
+    // Do the same for LoadRewardedAd() and its events:
+    private void LoadRewardedAd()
+    {
+        if (rewardedAd != null)
+        {
+            rewardedAd.Destroy();
+            rewardedAd = null;
+        }
+
+        RewardedAd.Load(rewardedAdUnitId, new AdRequest(), (RewardedAd ad, LoadAdError error) =>
+        {
+            if (error != null || ad == null)
+            {
+                MobileAdsEventExecutor.ExecuteInUpdate(() =>
+                {
+                    Debug.LogError("Rewarded ad failed to load:" + error?.GetMessage());
+                });
+                return;
+            }
+
+            rewardedAd = ad;
+            MobileAdsEventExecutor.ExecuteInUpdate(() =>
+            {
+                Debug.Log("Rewarded ad loaded.");
+            });
+
+            rewardedAd.OnAdFullScreenContentClosed += () =>
+            {
+                MobileAdsEventExecutor.ExecuteInUpdate(() =>
+                {
+                    Debug.Log("Rewarded ad closed.");
+                    LoadRewardedAd();
+                });
+            };
+
+            rewardedAd.OnAdFullScreenContentFailed += (error) =>
+            {
+                MobileAdsEventExecutor.ExecuteInUpdate(() =>
+                {
+                    Debug.Log("Rewarded ad failed to show:" + error.GetMessage());
+                });
+            };
+        });
+    }
+
+
+    /*  void Start()
+      {
+
+          // Initialize the google mobile ads SDK
+          *//*MobileAds.Initialize(initStatus =>
+          {
+              Debug.Log("Admob SDK Initilized");
+              //Load ads after initialization
+              LoadBannerAd();
+              LoadInterstitialAd();
+              LoadRewardedAd();
+
+          });*//*
+
+
+          MobileAds.Initialize(initStatus =>
+          {
+              // Wrap everything that touches Unity in ExecuteInUpdate
+              MobileAdsEventExecutor.ExecuteInUpdate(() =>
+              {
+                  Debug.Log("Admob SDK Initialized");
+                  // Load ads after initialization
+                  LoadBannerAd();
+                  LoadInterstitialAd();
+                  LoadRewardedAd();
+              });
+          });
+      }*/
+
+    /*   private void LoadBannerAd()
+       {
+           // Create a banner view at the bottom of the screen
+           bannerView = new BannerView(bannerAdUnitId, AdSize.Banner, AdPosition.Bottom);
+
+           // Create an empty ad request
+           AdRequest request = new AdRequest();
+
+           // Register event handlers for the banner ad
+           bannerView.OnBannerAdLoaded += () =>
+           {
+               Debug.Log("Banner ad loaded.");
+           };
+
+           bannerView.OnBannerAdLoadFailed += (LoadAdError error) =>
+           {
+               Debug.Log("Banner ad failed to load: " + error.GetMessage());
+           };
+
+           // Load the banner ad
+           bannerView.LoadAd(request);
+
+
+       }*/
+
+    /*   private void LoadInterstitialAd()
+       {
+
+           // Clean up any existing interstitial ad
+           if (interstitialAd != null)
+           {
+               interstitialAd.Destroy();
+               interstitialAd = null;
+           }
+
+           // Load a new interstitial ad
+           InterstitialAd.Load(interestitialAdUnitId, new AdRequest(), (InterstitialAd ad, LoadAdError error) => {
+
+               if (error != null || ad == null)
+               {
+                   Debug.LogError("Interstitial ad failed to load: " + error?.GetMessage());
+                   return;
+               }
+               ;
+
+               interstitialAd = ad;
+               Debug.Log("Interstitial ad loaded");
+
+               // Register ad events
+               interstitialAd.OnAdFullScreenContentClosed += () =>
+               {
+                   Debug.Log("Interstitial ad closed");
+                   LoadInterstitialAd(); // Preload the next ad
+               };
+
+               interstitialAd.OnAdFullScreenContentFailed += (error) =>
+               {
+                   Debug.Log("Interstitial ad failed to show: " + error.GetMessage());
+               };
+           });
+
+       }*/
 
 
     public void ShowInterstialAd()
@@ -143,7 +295,7 @@ public class AdManager : MonoBehaviour
         }
     }
 
-    private void LoadRewardedAd()
+  /*  private void LoadRewardedAd()
     {
 
         // Clean up any existing rewarded ad
@@ -179,7 +331,7 @@ public class AdManager : MonoBehaviour
         });
 
 
-    }
+    }*/
 
 
     public void ShowRewardedAd()
